@@ -602,6 +602,10 @@ nav.tabs .in{background:rgba(255,255,255,.3)!important}
 .in2-tx b{font-family:Manrope,sans-serif;font-weight:300;font-size:20px;line-height:1.18;letter-spacing:-.02em;text-wrap:balance}
 .in2-b{position:absolute;right:0;bottom:2px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.4);color:var(--ink);font-size:15px;font-weight:800}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .inspo2{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}:root:not([data-theme="light"]) .in2-b{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}}
+
+.in2-ph img{animation:none!important;transition:opacity .16s ease}.in2-tx b{transition:opacity .16s ease}
+.inspo2.fade .in2-ph img,.inspo2.fade .in2-tx b{opacity:0}
+.in2-b.spin{animation:spin .45s ease}@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 
 <div class="wrap" id="app"><div class="loading">Ачаалж байна…</div></div>
@@ -1018,7 +1022,12 @@ function inspoCard(){const i=inspoIdx();
   return h("section",{class:"inspo2",id:"inspo"},
     h("div",{class:"in2-ph"},h("img",{src:INSPO[i],alt:"Inspiration",draggable:"false",decoding:"async"})),
     h("div",{class:"in2-tx"},h("span",{class:"in2-tag"},"My obsession"),h("b",{},QUOTES[quoteIdx()]),
-      h("button",{class:"in2-b",id:"innext","aria-label":"Өөр зураг",onclick:()=>{try{const k="li_inspo_"+todayKey();localStorage.setItem(k,+(localStorage.getItem(k)||0)+1)}catch(e){}render()}},"↻")))}
+      h("button",{class:"in2-b",id:"innext","aria-label":"Өөр зураг",onclick:nextInspo},"↻")))}
+function nextInspo(){try{const k="li_inspo_"+todayKey();localStorage.setItem(k,+(localStorage.getItem(k)||0)+1)}catch(e){}
+  const card=document.getElementById("inspo");if(!card)return;const img=card.querySelector("img"),q=card.querySelector(".in2-tx b"),btn=card.querySelector(".in2-b"),src=INSPO[inspoIdx()],txt=QUOTES[quoteIdx()];
+  btn.classList.remove("spin");void btn.offsetWidth;btn.classList.add("spin");
+  const pre=new Image();pre.src=src;const swap=()=>{card.classList.add("fade");setTimeout(()=>{img.src=src;q.textContent=txt;card.classList.remove("fade")},160)};
+  (pre.decode?pre.decode():Promise.resolve()).then(swap,swap)}
 INSPO.forEach(u=>{const im=new Image();im.src=u});
 /* view */
 const WD=["Ня","Да","Мя","Лх","Пү","Ба","Бя"];
