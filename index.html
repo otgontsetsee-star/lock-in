@@ -606,6 +606,16 @@ nav.tabs .in{background:rgba(255,255,255,.3)!important}
 .in2-ph img{animation:none!important;transition:opacity .16s ease}.in2-tx b{transition:opacity .16s ease}
 .inspo2.fade .in2-ph img,.inspo2.fade .in2-tx b{opacity:0}
 .in2-b.spin{animation:spin .45s ease}@keyframes spin{to{transform:rotate(360deg)}}
+
+.td .ticker{position:relative;height:30px;margin:0 0 10px;border-radius:99px;overflow:hidden;display:flex;align-items:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,.18));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 6px 18px rgba(90,60,200,.12);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.td .tk-r{display:flex;white-space:nowrap;width:max-content;animation:tk linear infinite;will-change:transform}
+.td .tk-s{font-size:12.5px;font-weight:700;color:var(--sig);padding-right:28px;letter-spacing:.01em}
+.td .tk-s i{font-style:normal;margin-left:28px;opacity:.6}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.td .tk-r{animation:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .td .ticker{background:rgba(255,255,255,.08)}}
 </style>
 
 <div class="wrap" id="app"><div class="loading">Ачаалж байна…</div></div>
@@ -1037,6 +1047,8 @@ function viewToday(){const k=todayKey(),d=getDay(k),bs=blocks(k),n=heroPick(bs,d
   const must=bs.filter(b=>b.must),md=must.filter(b=>d.done[b.id]).length,pct=must.length?md/must.length:0,st=streak();
   /* header */
   const C=2*Math.PI*19;
+  {const MSG="Орм корн: Чи миний төлөө арилжааны нэг ч гэсэн хичээлээ үзэх ёстой шүү. Хайртай шүү 💜 Удахгүй Бангкокт уулзъя.",D=26,seg=()=>h("span",{class:"tk-s"},MSG,h("i",{},"✦"));
+    out.push(h("div",{class:"ticker","aria-label":MSG},h("div",{class:"tk-r",style:"animation-duration:"+D+"s;animation-delay:-"+((Date.now()/1000)%D).toFixed(2)+"s"},seg(),seg())))}
   const MN=["1","2","3","4","5","6","7","8","9","10","11","12"],WDL=["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"],td=new Date();
   out.push(h("div",{class:"hd"},h("div",{class:"hd-l"},h("span",{class:"hd-w"},WDL[td.getDay()]),h("div",{class:"hd-big"},MN[td.getMonth()]+"."+String(td.getDate()).padStart(2,"0"))),
     h("span",{class:"flame"+(st?"":" off"),title:"LOCK IN цуврал"},"🔥",h("b",{},st),h("small",{},"өдөр"))));
