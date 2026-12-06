@@ -81,6 +81,14 @@
 .cel-e{font-size:58px;line-height:1}.cel-in b{display:block;font-size:30px;font-weight:800;margin-top:8px}.cel-in span{font-size:14px;font-weight:700;color:var(--soft)}
 @keyframes celpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
+
+.cplan .cp-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.cplan .cp-h b{font-size:16px;font-weight:800}.cplan .cp-h a{font-size:13px;font-weight:800;color:var(--sig);text-decoration:none}
+.cp-r{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--tint)}
+.cp-r i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:var(--tint)}
+.cp-r.dn i{background:var(--ink);color:var(--paper)}.cp-r.cur i{background:#F5C531;color:#17171A}
+.cp-t{font-weight:700;font-size:14.5px}.cp-t small{margin-left:8px;font-size:12px;color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
+.cp-r.dn .cp-t{opacity:.45;text-decoration:line-through}.cp-d{font-size:12.5px;font-weight:700;color:var(--soft)}
+.cp-n{margin:10px 0 0;font-size:12.5px;color:var(--soft);font-weight:600}
 </style>
 </head><body>
 <title>Lock In</title>
@@ -420,12 +428,12 @@ nav.tabs button{transition:background-color .3s var(--ease),color .3s var(--ease
 (function(){
 "use strict";
 const PHASES=[
-  {short:"Арга сурах",what:"SiriusFx: Анхан шат (4) → Bootcamp (1) → Webinar (24). Дүрмээ 1 хуудсанд бичих",start:"2026-10-17",end:"2026-11-15"},
-  {short:"Арга батлах",what:"100 backtest + demo дээр 20 trade, дүрмээ 90%+ дагах",start:"2026-11-16",end:"2026-12-20"},
+  {short:"Арга сурах",what:"SiriusFx Анхан шат: 4 хичээл, өдөрт 1. Дараа нь дүрмээ 1 хуудсанд бичих",start:"2026-12-06",end:"2026-12-10"},
+  {short:"Арга батлах",what:"100 backtest + demo дээр 20 trade, дүрмээ 90%+ дагах",start:"2026-12-11",end:"2026-12-20"},
   {short:"Жинхэнэ данс",what:"$100 данс, trade бүрт 1% эрсдэл, 60 trade",start:"2026-12-21",end:"2027-03-31"},
   {short:"$1000",what:"Трейдингээр $1000 олох",start:"2027-04-01",end:"2027-09-30"}
 ];
-const DEADLINE="2026-12-20T23:59:59", RACE_START="2026-10-17T00:00:00", DREAM_END="2027-09-30";
+const DEADLINE="2026-12-20T23:59:59", RACE_START="2026-12-06T00:00:00", DREAM_END="2027-09-30";
 const pad=n=>String(n).padStart(2,"0");
 const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const todayKey=()=>keyOf(new Date());
@@ -444,7 +452,7 @@ function h(tag,a,...kids){const el=document.createElement(tag);for(const k in(a|
 let tT;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,2400)}
 
 /* state + storage */
-const defaultState=()=>({v:2,start:todayKey(),c:{lessonTotal:29,lessons:0,rules:false,backtest:0,demo:0,live:0,prop:false,earned:0},lockMin:0});
+const defaultState=()=>({v:2,courseV:1,start:todayKey(),c:{lessonTotal:4,lessons:0,rules:false,backtest:0,demo:0,live:0,prop:false,earned:0},lockMin:0});
 let state=null,days={},store=null,tab="goal",tc=null;
 function localStore(){const g=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};const p=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
   return{async start(os,od){os(g("sb2_state"));od(g("sb2_days")||{})},async setState(s){p("sb2_state",s)},async setDay(d){const a=g("sb2_days")||{};a[d.date]=d;p("sb2_days",a)}}}
@@ -472,15 +480,20 @@ function quotas(i){const c=state.c,dl=Math.max(1,dayDiff(todayKey(),PHASES[i].en
 
 /* daily schedule */
 function wakeMin(k){const w=Math.max(0,Math.floor(dayDiff(state.start,k)/7));return Math.max(toMin("07:00"),toMin("09:30")-w*15)}
-function nextLesson(){const n=(state.c.lessons||0)+1;return n<=4?"Анхан шат "+n+"/4":n===5?"Bootcamp":n<=29?"Webinar "+(n-5)+"/24":"Бүгд үзсэн"}
+const COURSE=[{n:1,len:"1:26:25",m:86,date:"2026-12-06"},{n:2,len:"1:19:01",m:79,date:"2026-12-07"},{n:3,len:"1:35:31",m:96,date:"2026-12-08"},{n:4,len:"1:08:05",m:68,date:"2026-12-09"}];
+const COURSE_URL="https://youtube.com/playlist?list=PLWG6rJBXF3idV_x8dxBCVVXvyJDCUKMaI";
+function nextLesson(){const n=(state.c.lessons||0)+1;return n<=4?"Хичээл "+n+"/4":"Дүрмээ 1 хуудсанд бичих"}
+function studyBlock(){const l=state.c.lessons||0,x=COURSE[l];
+  if(x)return{name:"SiriusFx · Хичээл "+x.n+"/4",dur:Math.ceil((x.m+25)/5)*5,why:x.len+" үзэх + 25м тэмдэглэл"};
+  if(!state.c.rules)return{name:"Дүрмээ 1 хуудсанд бичих",dur:90,why:"4 хичээлийн дүгнэлт"};return null}
 function baseBlocks(k){const p=curPhase(),w=wakeMin(k),bed=w+17*60,ex=(w+80<=toMin("10:40"))?w+80:toMin("13:00");
-  const study=["SiriusFx · "+nextLesson(),"Backtest хийх","Trade-ээ дүгнэх, journal","Journal, дүн шинжилгээ"][p];
-  const market=["Чарт дээр setup хайх","Demo дээр дүрмээрээ trade","$100 данс · 1% эрсдэл","Дүрмээрээ trade хийх"][p];
+  const sb=p===0?studyBlock():null,study=sb?sb.name:["SiriusFx · "+nextLesson(),"Backtest хийх","Trade-ээ дүгнэх, journal","Journal, дүн шинжилгээ"][p],l=state.c.lessons||0;
+  const market=[l>0?"Хичээл "+Math.min(l,4)+"-ийн аргыг чарт дээр олох":"Чарт дээр setup хайх","Demo дээр дүрмээрээ trade","$100 данс · 1% эрсдэл","Дүрмээрээ trade хийх"][p];
   return[
     {id:"wake",ic:"☀️",g:"Бие",t:w,name:"Босох",why:"ор засах",must:true},
     {id:"med1",ic:"🧘",g:"Бясалгал",t:w+10,dur:60,name:"Бясалгал 1/3",why:"1 цаг",must:true,med:true},
     {id:"move",ic:"🏃",g:"Бие",t:ex,dur:20,name:"Дасгал",why:"20 мин",must:true},
-    {id:"study",ic:"📚",g:"LOCK IN",t:toMin("11:00"),dur:120,name:study,why:"Trade хичээл · 2 цаг",must:true,lock:true},
+    {id:"study",ic:"📚",g:"LOCK IN",t:toMin("11:00"),dur:sb?sb.dur:120,name:study,why:sb?sb.why:"Trade хичээл · 2 цаг",must:true,lock:true},
     {id:"food",ic:"🍳",g:"Гэр",t:toMin("13:30"),name:"Хоол хийх",why:"18:00-оос өмнө",must:true},
     {id:"med2",ic:"🧘",g:"Бясалгал",t:toMin("15:00"),dur:60,name:"Бясалгал 2/3",why:"1 цаг",must:true,med:true},
     {id:"market",ic:"📈",g:"LOCK IN",t:toMin("16:00"),dur:120,name:market,why:"London · 2 цаг",must:true,lock:true},
@@ -734,6 +747,11 @@ function viewGoal(){const k=todayKey(),p=curPhase(),c=state.c,bs=blocks(k),d=get
   if(p===0)log.push(h("button",{class:"tg"+(c.rules?" on":""),id:"rules",onclick:()=>{c.rules=!c.rules;saveState();render()}},h("b",{},c.rules?"✓":""),"Дүрмээ 1 хуудсанд бичсэн"));
   return[hero,viewMountain(),
     h("section",{class:"box"},h("div",{class:"k"},"Ахиц бүртгэх · Шат "+(Math.min(p,3)+1)),...log),
+    p===0?h("section",{class:"box cplan"},h("div",{class:"cp-h"},h("b",{},"Хичээлийн төлөвлөгөө"),h("a",{href:COURSE_URL,target:"_blank",rel:"noopener",id:"cplink"},"YouTube ↗")),
+      ...COURSE.map((x,i)=>{const dn=(c.lessons||0)>i,cur=(c.lessons||0)===i,dd=new Date(x.date+"T12:00");
+        return h("div",{class:"cp-r"+(dn?" dn":"")+(cur?" cur":"")},h("i",{},dn?"✓":x.n),h("span",{class:"cp-t"},"Хичээл "+x.n,h("small",{},x.len)),h("span",{class:"cp-d"},(dd.getMonth()+1)+"/"+dd.getDate()+" · "+["Ня","Да","Мя","Лх","Пү","Ба","Бя"][dd.getDay()]))}),
+      h("div",{class:"cp-r"+(c.rules?" dn":"")+((c.lessons||0)>=4&&!c.rules?" cur":"")},h("i",{},c.rules?"✓":"✎"),h("span",{class:"cp-t"},"Дүрмээ 1 хуудсанд",h("small",{},"дүгнэлт")),h("span",{class:"cp-d"},"12/10 · Лх")),
+      h("p",{class:"cp-n"},"Нийт 5ц 29м · өдөрт 1 хичээл, 11:00-ийн LOCK IN-д")):null,
     formula,
     h("div",{class:"make"},"You're going to ",h("em",{},"make it"))]}
 
@@ -859,7 +877,7 @@ async function boot(){const c=window.claude;let db=null,user=null;
   store=(db&&id)?dbStore(db,id):localStore();let first=true;
   await store.start(s=>{if(s&&s.v===2)state=clone(s);else if(first){state=defaultState();saveState()}first=false;render()},m=>{days=m||{};render()});
   if(!state){state=defaultState();saveState()}
-  if(!state.c.lessonTotal){state.c.lessonTotal=29;saveState()}
+  if(state.courseV!==1){state.courseV=1;state.c.lessons=0;state.c.lessonTotal=4;saveState()}
   render();setInterval(paintClock,1000);setInterval(checkAlarm,15000);checkAlarm();
   setInterval(()=>{if(OV().hidden)render()},60000)}
 boot();
