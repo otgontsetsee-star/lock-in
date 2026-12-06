@@ -996,31 +996,16 @@ function sheetAdd(){const k=todayKey();let dur=30,ic="✦";const inp=h("input",{
     h("div",{class:"ad-row"},h("span",{class:"ad-l"},"Icon"),chips([["✦","✦"],["💼","💼"],["🛒","🛒"],["📞","📞"],["🧺","🧺"],["🎨","🎨"]],()=>ic,v=>ic=v,"ic")),
     h("button",{class:"ad-go",id:"exadd",onclick:add},"Нэмэх")]}
 SHEETS.add=["Шинэ ажил",sheetAdd];
-/* ---------- Inspo: private photos stored only on this phone (IndexedDB) ---------- */
-let INSPO=[],inspoReady=false;
-function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("lockin-inspo",1);r.onupgradeneeded=()=>r.result.createObjectStore("pics",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function idbAll(){const db=await idb();return new Promise(res=>{const q=db.transaction("pics").objectStore("pics").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})}
-async function idbPut(o){const db=await idb();return new Promise(res=>{const t=db.transaction("pics","readwrite");t.objectStore("pics").put(o);t.oncomplete=res;t.onerror=res})}
-async function idbDel(id){const db=await idb();return new Promise(res=>{const t=db.transaction("pics","readwrite");t.objectStore("pics").delete(id);t.oncomplete=res;t.onerror=res})}
-async function loadInspo(){try{INSPO.forEach(x=>URL.revokeObjectURL(x.url));const all=await idbAll();INSPO=all.sort((a,b)=>a.at-b.at).map(x=>({id:x.id,url:URL.createObjectURL(x.blob)}))}catch(e){INSPO=[]}inspoReady=true;render()}
-function shrink(file){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1080,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||file),"image/jpeg",.86)};img.onerror=()=>{URL.revokeObjectURL(u);res(null)};img.src=u})}
-function pickInspo(){const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=true;i.onchange=async()=>{let n=0;for(const f of i.files){const b=await shrink(f);if(b){await idbPut({id:uid(),blob:b,at:Date.now()+n});n++}}if(n){toast(n+" зураг нэмэгдлээ");await loadInspo()}};i.click()}
-function inspoIdx(){const n=INSPO.length;if(!n)return 0;const day=Math.floor(Date.parse(todayKey()+"T12:00")/864e5);let sh=0;try{sh=+(localStorage.getItem("li_inspo_"+todayKey())||0)}catch(e){}return((day+sh)%n+n)%n}
-function inspoCard(){if(!inspoReady)return null;const n=INSPO.length;
-  if(!n)return h("section",{class:"inspo empty",id:"inspo"},h("div",{class:"in-e"},h("b",{},"My obsession"),h("span",{},"Хэн болох ёстойгоо сануулдаг зургуудаа нэм"),h("button",{class:"h-pill dark",id:"inadd",onclick:pickInspo},h("span",{},"Зураг нэмэх"),h("i",{},"+"))));
-  const i=inspoIdx(),x=INSPO[i];
+/* ---------- Inspo: daily random photo, one fixed 4:5 frame ---------- */
+const INSPO=[1,2,3,4,5,6,7].map(i=>"inspo/"+i+".jpg");
+function inspoIdx(){const n=INSPO.length,k=todayKey();let x=0;for(const c of k)x=(x*31+c.charCodeAt(0))>>>0;x=(x^(x>>>13))*2654435761>>>0;let sh=0;try{sh=+(localStorage.getItem("li_inspo_"+k)||0)}catch(e){}return(x+sh)%n}
+function inspoCard(){const n=INSPO.length,i=inspoIdx();
   return h("section",{class:"inspo",id:"inspo"},
-    h("img",{src:x.url,alt:"Inspiration",class:"in-img",draggable:"false"}),
-    h("div",{class:"in-top"},h("span",{class:"in-tag"},"My obsession"),h("span",{class:"in-n"},(i+1)+" / "+n)),
+    h("img",{src:INSPO[i],alt:"Inspiration",class:"in-img",draggable:"false",decoding:"async"}),
+    h("div",{class:"in-top"},h("span",{class:"in-tag"},"My obsession")),
     h("div",{class:"in-bot"},h("b",{},"Чи ийм болно."),
-      h("div",{class:"in-btns"},
-        h("button",{class:"in-b",id:"innext","aria-label":"Дараагийн зураг",onclick:()=>{try{const k="li_inspo_"+todayKey();localStorage.setItem(k,+(localStorage.getItem(k)||0)+1)}catch(e){}render()}},"↻"),
-        h("button",{class:"in-b",id:"inmore","aria-label":"Зургууд",onclick:()=>openSheet("inspo")},"⋯"))))}
-function sheetInspo(){const g=h("div",{class:"in-grid"},...INSPO.map(x=>h("div",{class:"in-th"},h("img",{src:x.url,alt:""}),h("button",{"aria-label":"Устгах",onclick:async()=>{await idbDel(x.id);await loadInspo();document.getElementById("shx")?.click()}},"×"))),
-    h("button",{class:"in-th add",id:"inadd2",onclick:()=>{document.getElementById("shx")?.click();pickInspo()}},"+"));
-  return[h("p",{class:"in-note"},"Зургууд зөвхөн энэ утсан дээр хадгалагдана. Хэнд ч харагдахгүй."),g]}
-SHEETS.inspo=["My obsession",sheetInspo];
-setTimeout(loadInspo,50);
+      h("button",{class:"in-b",id:"innext","aria-label":"Өөр зураг",onclick:()=>{try{const k="li_inspo_"+todayKey();localStorage.setItem(k,+(localStorage.getItem(k)||0)+1)}catch(e){}render()}},"↻")))}
+INSPO.forEach(u=>{const im=new Image();im.src=u});
 /* view */
 const WD=["Ня","Да","Мя","Лх","Пү","Ба","Бя"];
 function heroPick(bs,d){const now=nowMin(),run=bs.filter(b=>!d.done[b.id]&&!b.reward&&b.t<=now&&now<b.t+Math.max(b.dur||0,20));
