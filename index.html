@@ -1030,7 +1030,7 @@ function viewToday(){const k=todayKey(),d=getDay(k),bs=blocks(k),n=heroPick(bs,d
 
 function render(){if(!state||(drag&&drag.on))return;const a=document.activeElement;if(a&&a.tagName==="INPUT"&&a.value)return;
   clockD=clockT=null;
-  const top=h("header",{class:"top"},h("span",{class:"who"},"LOCK IN"),h("span",{class:"clk",id:"topclk"}));
+  const top=h("header",{class:"top"},h("span",{class:"who"},"LOCK IN"));
   document.getElementById("app").replaceChildren(top,...(tab==="goal"?viewGoal():viewToday()));paintClock();placeMtn();if(popId){const el=document.getElementById("ck-"+popId);if(el){el.classList.add("pop");el.closest(".hb")?.classList.add("flash")}popId=null}
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"))}
 document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{if(tab===b.dataset.tab)return;tab=b.dataset.tab;render();window.scrollTo({top:0,behavior:"smooth"});const ap=document.getElementById("app");ap.classList.remove("enter");void ap.offsetWidth;ap.classList.add("enter");clearTimeout(window.__enT);window.__enT=setTimeout(()=>ap.classList.remove("enter"),700)}));
