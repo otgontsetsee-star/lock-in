@@ -117,12 +117,65 @@ body::before{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none
 .td .flame{background:rgba(255,233,194,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .cel{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.cel-in{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--glass-b)}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* ===== v2 visual: Veri glow + liquid glass ===== */
+.td .hd{align-items:center;margin:4px 4px 12px}
+.td .hd-w{display:block;font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.02em}
+.td .hd-big{font-family:Manrope,sans-serif;font-weight:200;font-size:46px;letter-spacing:-.04em;line-height:1}
+.td .flame{flex-direction:row;padding:8px 14px 8px 11px;border-radius:99px;gap:4px;background:var(--glass)!important;border:1px solid var(--glass-b);box-shadow:var(--glass-sh);color:var(--ink)}
+.td .flame small{font-size:11px;font-weight:700;color:var(--soft);margin-left:1px}
+.td .wd i{width:38px;height:38px}.td .wd i em{width:32px;height:32px;border:1.5px solid var(--rule);background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.td .wd.today i em{border-color:var(--ink)}
+/* hero */
+.td .hero{background:#0B0A0F!important;color:#fff;border:0;padding:16px 16px 16px;border-radius:32px;isolation:isolate;box-shadow:0 18px 50px rgba(20,10,40,.28)}
+.td .hero::before{content:"";position:absolute;left:50%;top:42%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;
+  background:radial-gradient(circle,var(--o1) 0,color-mix(in srgb,var(--o2) 70%,transparent) 26%,transparent 56%);filter:blur(10px);opacity:.95;animation:orb 6s ease-in-out infinite alternate}
+@keyframes orb{from{transform:translate(-50%,-50%) scale(.92)}to{transform:translate(-50%,-52%) scale(1.04)}}
+.td .hero::after{background:linear-gradient(160deg,rgba(255,255,255,.10),transparent 40%)}
+.td .hero.late{background:#120607!important}
+.td .h-top{position:relative}.td .h-ic{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:19px;border:1px solid rgba(255,255,255,.18)}
+.td .h-lbl{flex:1;font-size:13px;opacity:.85}
+.td .h-sn{height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:13px}
+.td .h-orb{text-align:center;padding:18px 0 2px}
+.td .h-num{font-family:Doto,"JetBrains Mono",monospace;font-weight:900;font-size:92px;line-height:.9;letter-spacing:.02em;text-shadow:0 0 24px rgba(255,255,255,.25)}
+.td .h-cap{font-size:13px;font-weight:700;opacity:.8;margin-top:4px}
+.td .hero h2{text-align:center;margin:14px 0 2px;font-size:22px}
+.td .h-meta{justify-content:center;font-size:12.5px;opacity:.65}
+.td .h-ruler{position:relative;height:22px;margin:14px 6px 4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 1.5px,transparent 1.5px 7px);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.td .h-ruler::before{content:"";position:absolute;inset:7px 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1.5px,transparent 1.5px 3.5px)}
+.td .h-ruler b{position:absolute;top:-2px;bottom:-2px;width:3px;border-radius:2px;background:#F5E663;box-shadow:0 0 10px #F5E663;transform:translateX(-50%)}
+.td .h-btns{justify-content:center;margin-top:12px}
+.h-pill{display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 6px 6px 22px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-weight:800;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.h-pill i{width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-style:normal;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.h-pill:active{transform:scale(.96)}
+/* tiles */
+.td .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.td .tile{position:relative;overflow:hidden;border-radius:26px;padding:14px 16px 16px;color:#fff;min-height:104px;isolation:isolate;box-shadow:0 10px 28px rgba(40,20,60,.16)}
+.td .tile::before{content:"";position:absolute;inset:-30%;z-index:-1;filter:blur(18px)}
+.td .t1{background:#E8642F}.td .t1::before{background:radial-gradient(40% 45% at 75% 60%,#3B4BFF 0,transparent 70%),radial-gradient(50% 50% at 20% 20%,#FFB347 0,transparent 70%)}
+.td .t2{background:#C35A8E}.td .t2::before{background:radial-gradient(45% 45% at 70% 55%,#FF2E8A 0,transparent 70%),radial-gradient(50% 50% at 15% 25%,#F6A8D8 0,transparent 70%),radial-gradient(40% 40% at 90% 10%,#8E9BFF 0,transparent 70%)}
+.td .tl-l{font-size:12.5px;font-weight:700;opacity:.9}
+.td .tl-v{font-family:Manrope,sans-serif;font-weight:300;font-size:36px;letter-spacing:-.03em;line-height:1.1;margin-top:6px}.td .tl-v small{font-size:16px;opacity:.75;font-weight:500}
+.td .tl-dots{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}.td .tl-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}.td .tl-dots i.on{background:#fff;box-shadow:0 0 8px #fff}
+/* liquid glass capsules & checks */
+.td .cap{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.08) 55%),color-mix(in srgb,var(--cbg) 45%,transparent)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.95),inset 0 -3px 8px color-mix(in srgb,var(--cbg) 50%,transparent),0 6px 16px color-mix(in srgb,var(--cbg) 45%,transparent)}
+.td .row.done .cap{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 50%),var(--cbg)!important}
+.td .ck{border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.2));box-shadow:inset 0 1px 2px #fff,0 3px 8px rgba(60,40,90,.12)}
+.td .row.done .ck{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 45%),var(--cfg)!important;border-color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .td .cap,:root:not([data-theme="light"]) .td .ck{border-color:rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.3)}:root:not([data-theme="light"]) .td .ck{background:rgba(255,255,255,.06)}}
+.td .fab{background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.35),transparent 45%),linear-gradient(160deg,#8B7BFF,#5B4BE0);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 2px rgba(255,255,255,.7),0 12px 28px rgba(91,75,224,.45);color:#fff}
+nav.tabs .in{border-radius:99px}
+nav.tabs button[aria-current="page"]{background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.28),transparent 50%),var(--ink)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.18)}
+.td .rp-pill{background:var(--glass)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--glass-b);color:#B4432C;box-shadow:var(--glass-sh)}
+/* goal countdown dot-matrix */
+.hero .d{font-family:Doto,"JetBrains Mono",monospace!important;font-weight:900!important}
+.hero .t{font-family:Doto,"JetBrains Mono",monospace!important;font-weight:800!important;letter-spacing:.04em}
 </style>
 </head><body>
 <title>Lock In</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&family=Doto:wght@600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
 /* Layout: two screens behind a floating black pill nav. Soft pastel tiles (lavender, butter, sage, mint, blush) on a warm peach ground; light-weight big numerals, heavy emphasis words; a mountain climb shows real progress vs schedule. */
 :root{
@@ -857,9 +910,9 @@ function viewToday(){const k=todayKey(),d=getDay(k),bs=blocks(k),n=heroPick(bs,d
   const must=bs.filter(b=>b.must),md=must.filter(b=>d.done[b.id]).length,pct=must.length?md/must.length:0,st=streak();
   /* header */
   const C=2*Math.PI*19;
-  out.push(h("div",{class:"hd"},h("div",{},h("h1",{},"Өнөөдөр"),h("span",{class:"hd-d"},(()=>{const t=new Date();return (t.getMonth()+1)+"-р сарын "+t.getDate()+" · "+WD[t.getDay()]})())),
-    h("div",{class:"hd-r"},h("span",{class:"flame"+(st?"":" off"),title:"LOCK IN цуврал"},"🔥",h("b",{},st)),
-      (x=>{const w=h("span",{class:"ringw"});w.innerHTML=x;return w})(`<svg class="ring" viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="19" fill="none" stroke="var(--rule)" stroke-width="5"/><circle cx="24" cy="24" r="19" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 24 24)"/><text x="24" y="28.5" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ink)">${md}/${must.length}</text></svg>`))));
+  const MN=["1","2","3","4","5","6","7","8","9","10","11","12"],WDL=["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"],td=new Date();
+  out.push(h("div",{class:"hd"},h("div",{class:"hd-l"},h("span",{class:"hd-w"},WDL[td.getDay()]),h("div",{class:"hd-big"},MN[td.getMonth()]+"."+String(td.getDate()).padStart(2,"0"))),
+    h("span",{class:"flame"+(st?"":" off"),title:"LOCK IN цуврал"},"🔥",h("b",{},st),h("small",{},"өдөр"))));
   /* week */
   {const t=new Date(),mon=addDays(k,-((t.getDay()+6)%7));out.push(h("div",{class:"wk"},[0,1,2,3,4,5,6].map(i=>{const dk=addDays(mon,i),fut=dk>k,sc=fut?0:dayScore(dk),dd=new Date(dk+"T12:00");
     return h("div",{class:"wd"+(dk===k?" today":"")+(fut?" fut":"")},h("span",{},WD[dd.getDay()]),h("i",{style:`background:conic-gradient(var(--ink) ${Math.round(sc*360)}deg,var(--rule) 0)`},h("em",{},dd.getDate())),lockDay(dk)?h("b",{class:"wdot"}):null)})))}
@@ -868,18 +921,27 @@ function viewToday(){const k=todayKey(),d=getDay(k),bs=blocks(k),n=heroPick(bs,d
   if(!soundOn()||(!ls("li_pushcode")&&"PushManager" in window))out.push(h("button",{class:"pill-btn",id:"snd",onclick:enableSound},"🔔 ",soundOn()?"Хаалттай үед ч дуугаргах":"Дуут сануулга асаах"));
   /* hero */
   if(!n)out.push(h("section",{class:"hero calm"},h("div",{class:"h-e"},"🌙"),h("h2",{},"Өнөөдөр дууслаа"),h("p",{},"Унтаж амар. Маргааш дахиад.")));
-  else{const b=n.b,[bg,fg]=gc(b),cur=!n.late&&!n.next,lbl=n.late?"Хоцорсон":n.next?"Дараа · "+durTxt(Math.max(1,b.t-now))+"-ын дараа":"Одоо";
-    const prog=cur&&b.dur?Math.min(100,Math.max(0,(now-b.t)/b.dur*100)):0,lockedRw=b.reward&&lk;
-    const prim=lockedRw?h("button",{class:"h-go",id:"fix",onclick:()=>openLock(bs.find(x=>x.lock&&!d.done[x.id]))},"🔒 LOCK IN нөхөх")
-      :b.lock||b.med?h("button",{class:"h-go",id:"nlock",onclick:()=>openLock(b)},"▶  Эхлэх")
-      :b.reward?h("button",{class:"h-go",id:"ndone",onclick:e=>tapDone(b,e)},"🎬 Амраарай")
-      :h("button",{class:"h-go",id:"ndone",onclick:e=>tapDone(b,e)},"✓  Хийсэн");
-    out.push(h("section",{class:"hero"+(n.late?" late":"")},
-      h("div",{class:"h-top"},h("span",{class:"h-ic",style:"background:"+bg},b.ic||"•"),h("span",{class:"h-lbl"},lbl)),
+  else{const b=n.b,[bg]=gc(b),cur=!n.late&&!n.next,lockedRw=b.reward&&lk,ORB={"LOCK IN":["#FFB020","#FF6A3D"],"Бясалгал":["#F0489E","#B9A2FF"],"Бие":["#5BE39A","#2FB8C9"],"Гэр":["#FF8A5C","#FF4E7A"],"Шагнал":["#5FE0C6","#4C7DFF"],"Ухаан":["#FFD36B","#FF9F43"],"Жижиг ажил":["#9AA4FF","#C77DFF"]}[b.g]||["#9AA4FF","#C77DFF"];
+    const big=n.late?Math.max(1,now-b.t):cur?Math.max(1,b.t+(b.dur||20)-now):Math.max(1,b.t-now),cap=n.late?"мин хоцорсон":cur?"мин үлдсэн":"мин-ийн дараа",bigTxt=big>=100?Math.floor(big/60)+"ц":String(big);
+    const prog=cur&&b.dur?Math.min(100,Math.max(0,(now-b.t)/b.dur*100)):n.next?Math.max(0,100-Math.min(100,(b.t-now)/120*100)):100;
+    const pill=(id,label,icon,fn)=>h("button",{class:"h-pill",id,onclick:fn},h("span",{},label),h("i",{},icon));
+    const prim=lockedRw?pill("fix","LOCK IN нөхөх","🔒",()=>openLock(bs.find(x=>x.lock&&!d.done[x.id])))
+      :b.lock||b.med?pill("nlock","Эхлэх","▶",()=>openLock(b))
+      :b.reward?pill("ndone","Амраарай","✓",e=>tapDone(b,e))
+      :pill("ndone","Хийсэн","✓",e=>tapDone(b,e));
+    out.push(h("section",{class:"hero"+(n.late?" late":""),style:`--o1:${n.late?"#FF5A3C":ORB[0]};--o2:${n.late?"#FF2E63":ORB[1]}`},
+      h("div",{class:"h-top"},h("span",{class:"h-ic"},b.ic||"•"),h("span",{class:"h-lbl"},n.late?"Хоцорсон":n.next?"Дараагийнх":"Одоо"),
+        (!b.reward&&b.id!=="wake")?h("button",{class:"h-sn",id:"snz",onclick:()=>snooze(k,b)},"+15"):null),
+      h("div",{class:"h-orb"},h("div",{class:"h-num"},bigTxt),h("div",{class:"h-cap"},cap)),
       h("h2",{},lockedRw?"Кино түгжээтэй":b.name),
-      h("div",{class:"h-meta"},fromMin(b.t)+(b.dur?" – "+fromMin(b.t+b.dur):""),b.dur?h("span",{},durTxt(b.dur)):null),
-      cur&&b.dur?h("div",{class:"h-bar"},h("i",{style:"width:"+prog+"%"})):null,
-      h("div",{class:"h-btns"},prim,(!b.reward&&b.id!=="wake")?h("button",{class:"h-sn",id:"snz",onclick:()=>snooze(k,b)},"+15м"):null)))}
+      h("div",{class:"h-meta"},fromMin(b.t)+(b.dur?" – "+fromMin(b.t+b.dur):"")),
+      h("div",{class:"h-ruler"},h("b",{style:"left:"+prog+"%"})),
+      h("div",{class:"h-btns"},prim)));
+    /* tiles */
+    const locks=bs.filter(x=>x.lock),ld=locks.filter(x=>d.done[x.id]).length;
+    out.push(h("div",{class:"tiles"},
+      h("div",{class:"tile t1"},h("span",{class:"tl-l"},"LOCK IN"),h("div",{class:"tl-v"},ld,h("small",{},"/"+locks.length)),h("div",{class:"tl-dots"},locks.map(x=>h("i",{class:d.done[x.id]?"on":""})))),
+      h("div",{class:"tile t2"},h("span",{class:"tl-l"},"Заавал"),h("div",{class:"tl-v"},md,h("small",{},"/"+must.length)),h("div",{class:"tl-dots"},must.map(x=>h("i",{class:d.done[x.id]?"on":""}))))))}
   /* late → replan */
   const late=bs.filter(b=>isLate(b,d)).length;
   if(late>=2)out.push(h("button",{class:"rp-pill",id:"rpgo",onclick:()=>replan(k,Math.ceil((now+5)/5)*5)},h("b",{},late+" хоцорсон"),h("span",{},"Одооноос дахин төлөвлөх →")));
