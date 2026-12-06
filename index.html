@@ -851,7 +851,7 @@ function render(){if(!state||(drag&&drag.on))return;const a=document.activeEleme
   const top=h("header",{class:"top"},h("span",{class:"who"},"LOCK IN"),h("span",{class:"clk",id:"topclk"}));
   document.getElementById("app").replaceChildren(top,...(tab==="goal"?viewGoal():viewToday()));paintClock();placeMtn();if(popId){const el=document.getElementById("ck-"+popId);if(el){el.classList.add("pop");el.closest(".hb")?.classList.add("flash")}popId=null}
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"))}
-document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{if(tab===b.dataset.tab)return;tab=b.dataset.tab;render();window.scrollTo({top:0,behavior:"smooth"});const ap=document.getElementById("app");ap.classList.remove("enter");void ap.offsetWidth;ap.classList.add("enter")}));
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{if(tab===b.dataset.tab)return;tab=b.dataset.tab;render();window.scrollTo({top:0,behavior:"smooth"});const ap=document.getElementById("app");ap.classList.remove("enter");void ap.offsetWidth;ap.classList.add("enter");clearTimeout(window.__enT);window.__enT=setTimeout(()=>ap.classList.remove("enter"),700)}));
 
 async function boot(){const c=window.claude;let db=null,user=null;
   if(c&&c.use){try{[db,user]=await Promise.all([c.use("db"),c.use("user")])}catch(e){}}
