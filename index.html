@@ -589,6 +589,8 @@ nav.tabs .in{background:rgba(255,255,255,.3)!important}
 .sh{background:rgba(250,248,255,.88)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sh{background:rgba(27,24,40,.9)!important}}
 .h-pill.dark span{color:var(--paper)}
+
+.in-bot b{font-size:25px;line-height:1.12;max-width:78%;text-wrap:balance}
 </style>
 
 <div class="wrap" id="app"><div class="loading">Ачаалж байна…</div></div>
@@ -998,12 +1000,14 @@ function sheetAdd(){const k=todayKey();let dur=30,ic="✦";const inp=h("input",{
 SHEETS.add=["Шинэ ажил",sheetAdd];
 /* ---------- Inspo: daily random photo, one fixed 4:5 frame ---------- */
 const INSPO=[1,2,3,4,5,6,7].map(i=>"inspo/"+i+".jpg");
+const QUOTES=["Чиний өглөө сэрэх шалтгаан.","Чи хэн болох ёстойгоо сана.","Хэний төлөө хичээх ёстойгоо сана.","Түүний оронд чи ч байж болно.","Өөрийнхөө төлөө яаж хичээдгийг нь сана.","Зорилгодоо үнэнч хүн ийм л болно."];
+function quoteIdx(){const k=todayKey();let x=7;for(const c of k)x=(x*131+c.charCodeAt(0))>>>0;x=(x^(x>>>11))*2246822519>>>0;let sh=0;try{sh=+(localStorage.getItem("li_inspo_"+k)||0)}catch(e){}return(x+sh*5)%QUOTES.length}
 function inspoIdx(){const n=INSPO.length,k=todayKey();let x=0;for(const c of k)x=(x*31+c.charCodeAt(0))>>>0;x=(x^(x>>>13))*2654435761>>>0;let sh=0;try{sh=+(localStorage.getItem("li_inspo_"+k)||0)}catch(e){}return(x+sh)%n}
 function inspoCard(){const n=INSPO.length,i=inspoIdx();
   return h("section",{class:"inspo",id:"inspo"},
     h("img",{src:INSPO[i],alt:"Inspiration",class:"in-img",draggable:"false",decoding:"async"}),
     h("div",{class:"in-top"},h("span",{class:"in-tag"},"My obsession")),
-    h("div",{class:"in-bot"},h("b",{},"Чи ийм болно."),
+    h("div",{class:"in-bot"},h("b",{},QUOTES[quoteIdx()]),
       h("button",{class:"in-b",id:"innext","aria-label":"Өөр зураг",onclick:()=>{try{const k="li_inspo_"+todayKey();localStorage.setItem(k,+(localStorage.getItem(k)||0)+1)}catch(e){}render()}},"↻")))}
 INSPO.forEach(u=>{const im=new Image();im.src=u});
 /* view */
