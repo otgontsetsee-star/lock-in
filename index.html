@@ -95,6 +95,28 @@
 .cp-sum{font-size:12.5px;font-weight:700;color:var(--soft);margin-bottom:4px}
 .cp-r i{font-size:12px}.cp-t small{white-space:nowrap}
 .cp-more{width:100%;border:0;background:var(--tint);color:var(--ink);font-weight:800;font-size:13px;border-radius:14px;padding:10px;margin-top:10px}
+
+/* ===== glassmorphism ===== */
+:root{--glass:rgba(255,255,255,.52);--glass-b:rgba(255,255,255,.75);--glass-sh:0 10px 34px rgba(70,50,110,.10),inset 0 1px 0 rgba(255,255,255,.6);--glass-dark:rgba(24,22,30,.80);--blob-o:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(40,36,44,.48);--glass-b:rgba(255,255,255,.09);--glass-sh:0 10px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);--glass-dark:rgba(244,239,234,.88);--blob-o:.38}}
+:root[data-theme="dark"]{--glass:rgba(40,36,44,.48);--glass-b:rgba(255,255,255,.09);--glass-sh:0 10px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);--glass-dark:rgba(244,239,234,.88);--blob-o:.38}
+body::before{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;opacity:var(--blob-o);
+  background:radial-gradient(38% 30% at 12% 8%,#B9BDF8 0,transparent 70%),radial-gradient(34% 28% at 92% 22%,#F4D982 0,transparent 70%),radial-gradient(40% 32% at 85% 78%,#F2BFAE 0,transparent 70%),radial-gradient(36% 30% at 8% 70%,#BFE3D6 0,transparent 70%),radial-gradient(30% 26% at 50% 45%,#E6D4F7 0,transparent 70%);
+  filter:blur(28px);animation:blobs 24s ease-in-out infinite alternate}
+@keyframes blobs{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3%,2%,0) scale(1.06)}}
+.box,.hero,.td .tl,.top .clk,nav.tabs .in,.sh,.alarm,.td .pill-btn,.legend2{background:var(--glass)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--glass-b);box-shadow:var(--glass-sh)}
+.td .hero{background:var(--glass-dark)!important;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(30,20,60,.22)}
+.td .hero.late{background:rgba(200,81,58,.86)!important}
+.td .hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 45%)}
+.td .h-sn{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.td .row.drag{background:var(--glass)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.td .wd i em{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .td .wd i em{background:rgba(40,36,44,.6)}}
+.td .wd.today i em,:root .td .wd.today i em{background:var(--ink)!important;color:var(--paper)}
+.td .cap{border-color:rgba(255,255,255,.7)}
+.td .flame{background:rgba(255,233,194,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cel{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.cel-in{background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--glass-b)}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
 </style>
 </head><body>
 <title>Lock In</title>
