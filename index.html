@@ -523,6 +523,44 @@ nav.tabs button{transition:background-color .3s var(--ease),color .3s var(--ease
 .td .tl-dots i{background:rgba(40,20,110,.2)}.td .tl-dots i.on{background:#4B2FC4;box-shadow:0 0 6px rgba(75,47,196,.6)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .td .hero{background:#2E2560!important;color:#fff}:root:not([data-theme="light"]) .td .hero h2,:root:not([data-theme="light"]) .td .h-lbl,:root:not([data-theme="light"]) .td .h-meta{color:#EDE7FF}
  :root:not([data-theme="light"]) .td .t1{background:#4A3AA8;color:#fff}:root:not([data-theme="light"]) .td .t2{background:#5E4FC0;color:#fff}:root:not([data-theme="light"]) .td .tl-dots i.on{background:#fff}}
+
+/* ===== real glass v3 ===== */
+:root{--glass:rgba(255,255,255,.26);--glass-b:transparent;--glass-sh:0 12px 40px rgba(80,50,180,.16),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25);--blob-o:1}
+body{background:#ECE7FB}
+body::before{inset:-10%;filter:blur(18px);background:
+  radial-gradient(28% 22% at 18% 14%,#A48BFF 0,transparent 70%),
+  radial-gradient(30% 24% at 88% 30%,#D6C9FF 0,transparent 72%),
+  radial-gradient(34% 26% at 80% 82%,#8F72FF 0,transparent 70%),
+  radial-gradient(30% 24% at 10% 62%,#C3B2FF 0,transparent 70%),
+  radial-gradient(26% 20% at 55% 48%,#F3EFFF 0,transparent 70%)!important}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(circle at 84% 18%,rgba(255,255,255,.95) 0,#C9B8FF 5%,#8A6CFF 13%,#6A4BEF 15.5%,transparent 16%),
+  radial-gradient(circle at 6% 52%,rgba(255,255,255,.9) 0,#D9CCFF 6%,#9C84FF 15%,transparent 17%),
+  radial-gradient(circle at 92% 74%,rgba(255,255,255,.9) 0,#B9A6FF 4%,#7B5CF5 10%,transparent 11%);
+  filter:blur(1px);animation:spheres 18s ease-in-out infinite alternate}
+@keyframes spheres{from{transform:translateY(0)}to{transform:translateY(-22px)}}
+.box,.td .tl,nav.tabs .in,.top .clk,.td .flame,.td .rp-pill,.sh,.td .tile{position:relative}
+.box,.td .tl,nav.tabs .in,.top .clk,.td .flame,.td .rp-pill,.sh,.td .pill-btn{background:var(--glass)!important;-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.06);backdrop-filter:blur(26px) saturate(190%) brightness(1.06);border:0!important;box-shadow:var(--glass-sh)}
+.box::after,.td .tl::after,nav.tabs .in::after,.top .clk::after,.td .flame::after,.td .rp-pill::after,.sh::after,.td .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.25) 35%,rgba(255,255,255,.08) 60%,rgba(255,255,255,.7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.box>*,.td .tl>*{position:relative;z-index:1}
+.td .tl{background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.14) 50%,rgba(255,255,255,.3))!important}
+.box{background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,.14) 50%,rgba(255,255,255,.3))!important}
+.td .tile{-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.td .t1{background:linear-gradient(160deg,rgba(190,170,255,.75),rgba(140,110,255,.55))!important}
+.td .t2{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(220,210,255,.4))!important}
+.td .hero{background:linear-gradient(160deg,rgba(225,214,255,.8),rgba(200,184,255,.6))!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.td .hero{box-shadow:0 20px 50px rgba(90,60,210,.25),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1.2px rgba(255,255,255,.55)}
+nav.tabs .in{background:rgba(255,255,255,.3)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(255,255,255,.07);--glass-sh:0 12px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+ :root:not([data-theme="light"]) body{background:#0F0B22}
+ :root:not([data-theme="light"]) body::before{opacity:.55}
+ :root:not([data-theme="light"]) body::after{opacity:.55}
+ :root:not([data-theme="light"]) .box,:root:not([data-theme="light"]) .td .tl{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 50%,rgba(255,255,255,.08))!important}
+ :root:not([data-theme="light"]) .box::after,:root:not([data-theme="light"]) .td .tl::after,:root:not([data-theme="light"]) nav.tabs .in::after,:root:not([data-theme="light"]) .td .tile::after{background:linear-gradient(140deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 40%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.25))}
+ :root:not([data-theme="light"]) .td .hero{background:linear-gradient(160deg,rgba(90,70,190,.55),rgba(50,36,120,.45))!important}
+ :root:not([data-theme="light"]) nav.tabs .in{background:rgba(255,255,255,.08)!important}}
 </style>
 
 <div class="wrap" id="app"><div class="loading">Ачаалж байна…</div></div>
