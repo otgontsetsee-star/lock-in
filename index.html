@@ -616,6 +616,24 @@ nav.tabs .in{background:rgba(255,255,255,.3)!important}
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.td .tk-r{animation:none}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .td .ticker{background:rgba(255,255,255,.08)}}
+
+.inspo3{position:relative;height:216px;border-radius:30px;overflow:hidden;margin-bottom:12px;isolation:isolate;
+  background:radial-gradient(120% 90% at 0% 100%,#5B3FD6 0,#2A1A6E 45%,#140B33 100%);box-shadow:0 18px 44px rgba(60,30,160,.28),inset 0 0 0 1px rgba(255,255,255,.22)}
+.in3-img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:50% 18%;z-index:-1;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 38%);mask:linear-gradient(90deg,transparent 0,#000 38%);animation:kb 14s ease-in-out infinite alternate;transition:opacity .18s ease;filter:saturate(1.05) contrast(1.04)}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-2%,1%)}}
+.inspo3::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 30%),linear-gradient(0deg,rgba(20,10,50,.45),transparent 45%)}
+.in3-tx{position:absolute;left:18px;top:16px;bottom:16px;width:58%;display:flex;flex-direction:column;justify-content:space-between;z-index:1;color:#fff}
+.in3-tag{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.16em;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.in3-q{font-family:Manrope,sans-serif;font-weight:800;font-size:23px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 4px 20px rgba(0,0,0,.35);transition:opacity .18s ease}
+.in3-go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:5px 5px 5px 16px;background:#fff;color:#1E1442;font-weight:800;font-size:13.5px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.in3-go i{width:30px;height:30px;border-radius:50%;background:#7B61FF;color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+.in3-go:active{transform:scale(.96)}
+.in3-done{font-size:12.5px;font-weight:700;opacity:.85}
+.in3-b{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:15px;font-weight:800}
+.in3-b.spin{animation:spin .45s ease}
+.inspo3.fade .in3-img,.inspo3.fade .in3-q{opacity:0}
+@media (prefers-reduced-motion:reduce){.in3-img{animation:none}}
 </style>
 
 <div class="wrap" id="app"><div class="loading">Ачаалж байна…</div></div>
@@ -1028,15 +1046,16 @@ const INSPO=[1,2,3,4,5,6,7].map(i=>"inspo/"+i+".jpg");
 const QUOTES=["Чиний өглөө сэрэх шалтгаан.","Чи хэн болох ёстойгоо сана.","Хэний төлөө хичээх ёстойгоо сана.","Түүний оронд чи ч байж болно.","Өөрийнхөө төлөө яаж хичээдгийг нь сана.","Зорилгодоо үнэнч хүн ийм л болно."];
 function quoteIdx(){const k=todayKey();let x=7;for(const c of k)x=(x*131+c.charCodeAt(0))>>>0;x=(x^(x>>>11))*2246822519>>>0;let sh=0;try{sh=+(localStorage.getItem("li_inspo_"+k)||0)}catch(e){}return(x+sh*5)%QUOTES.length}
 function inspoIdx(){const n=INSPO.length,k=todayKey();let x=0;for(const c of k)x=(x*31+c.charCodeAt(0))>>>0;x=(x^(x>>>13))*2654435761>>>0;let sh=0;try{sh=+(localStorage.getItem("li_inspo_"+k)||0)}catch(e){}return(x+sh)%n}
-function inspoCard(){const i=inspoIdx();
-  return h("section",{class:"inspo2",id:"inspo"},
-    h("div",{class:"in2-ph"},h("img",{src:INSPO[i],alt:"Inspiration",draggable:"false",decoding:"async"})),
-    h("div",{class:"in2-tx"},h("span",{class:"in2-tag"},"My obsession"),h("b",{},QUOTES[quoteIdx()]),
-      h("button",{class:"in2-b",id:"innext","aria-label":"Өөр зураг",onclick:nextInspo},"↻")))}
+function inspoCard(){const i=inspoIdx(),k=todayKey(),d=getDay(k),nl=blocks(k).find(x=>x.lock&&!d.done[x.id]);
+  return h("section",{class:"inspo3",id:"inspo"},
+    h("img",{src:INSPO[i],alt:"Inspiration",draggable:"false",decoding:"async",class:"in3-img"}),
+    h("div",{class:"in3-tx"},h("span",{class:"in3-tag"},"MY OBSESSION"),h("b",{class:"in3-q"},QUOTES[quoteIdx()]),
+      nl?h("button",{class:"in3-go",id:"ingo",onclick:()=>openLock(nl)},h("span",{},"LOCK IN"),h("i",{},"→")):h("span",{class:"in3-done"},"Өнөөдрийн LOCK IN дууссан ✓")),
+    h("button",{class:"in3-b",id:"innext","aria-label":"Өөр зураг",onclick:nextInspo},"↻"))}
 function nextInspo(){try{const k="li_inspo_"+todayKey();localStorage.setItem(k,+(localStorage.getItem(k)||0)+1)}catch(e){}
-  const card=document.getElementById("inspo");if(!card)return;const img=card.querySelector("img"),q=card.querySelector(".in2-tx b"),btn=card.querySelector(".in2-b"),src=INSPO[inspoIdx()],txt=QUOTES[quoteIdx()];
+  const card=document.getElementById("inspo");if(!card)return;const img=card.querySelector(".in3-img"),q=card.querySelector(".in3-q"),btn=card.querySelector(".in3-b"),src=INSPO[inspoIdx()],txt=QUOTES[quoteIdx()];
   btn.classList.remove("spin");void btn.offsetWidth;btn.classList.add("spin");
-  const pre=new Image();pre.src=src;const swap=()=>{card.classList.add("fade");setTimeout(()=>{img.src=src;q.textContent=txt;card.classList.remove("fade")},160)};
+  const pre=new Image();pre.src=src;const swap=()=>{card.classList.add("fade");setTimeout(()=>{img.src=src;q.textContent=txt;card.classList.remove("fade")},180)};
   (pre.decode?pre.decode():Promise.resolve()).then(swap,swap)}
 INSPO.forEach(u=>{const im=new Image();im.src=u});
 /* view */
