@@ -1095,8 +1095,6 @@ function viewToday(){const k=todayKey(),d=getDay(k),bs=blocks(k),n=heroPick(bs,d
   const must=bs.filter(b=>b.must),md=must.filter(b=>d.done[b.id]).length,pct=must.length?md/must.length:0,st=streak();
   /* header */
   const C=2*Math.PI*19;
-  {const MSG="Орм корн: Чи миний төлөө арилжааны нэг ч гэсэн хичээлээ үзэх ёстой шүү. Хайртай шүү 💜 Удахгүй Бангкокт уулзъя.",D=26,seg=()=>h("span",{class:"tk-s"},MSG,h("i",{},"✦"));
-    out.push(h("div",{class:"ticker","aria-label":MSG},h("div",{class:"tk-r",style:"animation-duration:"+D+"s;animation-delay:-"+((Date.now()/1000)%D).toFixed(2)+"s"},seg(),seg())))}
   const MN=["1","2","3","4","5","6","7","8","9","10","11","12"],WDL=["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"],td=new Date();
   out.push(h("div",{class:"hd"},h("div",{class:"hd-l"},h("span",{class:"hd-w"},WDL[td.getDay()]),h("div",{class:"hd-big"},MN[td.getMonth()]+"."+String(td.getDate()).padStart(2,"0"))),
     h("span",{class:"flame"+(st?"":" off"),title:"LOCK IN цуврал"},"🔥",h("b",{},st),h("small",{},"өдөр"))));
