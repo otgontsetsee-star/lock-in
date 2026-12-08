@@ -1071,7 +1071,7 @@ function sheetAdd(){const k=todayKey();let dur=30,ic="✦";const inp=h("input",{
     h("button",{class:"ad-go",id:"exadd",onclick:add},"Нэмэх")]}
 SHEETS.add=["Шинэ ажил",sheetAdd];
 /* ---------- Inspo: daily random photo, one fixed 4:5 frame ---------- */
-const INSPO=[1,2,3,4,5,6,7].map(i=>"inspo/"+i+".jpg");
+const INSPO=Array.from({length:13},(_,i)=>"inspo/"+(i+1)+".jpg");
 const QUOTES=["Чиний өглөө сэрэх шалтгаан.","Чи хэн болох ёстойгоо сана.","Хэний төлөө хичээх ёстойгоо сана.","Түүний оронд чи ч байж болно.","Өөрийнхөө төлөө яаж хичээдгийг нь сана.","Зорилгодоо үнэнч хүн ийм л болно."];
 function quoteIdx(){const k=todayKey();let x=7;for(const c of k)x=(x*131+c.charCodeAt(0))>>>0;x=(x^(x>>>11))*2246822519>>>0;let sh=0;try{sh=+(localStorage.getItem("li_inspo_"+k)||0)}catch(e){}return(x+sh*5)%QUOTES.length}
 function inspoIdx(){const n=INSPO.length,k=todayKey();let x=0;for(const c of k)x=(x*31+c.charCodeAt(0))>>>0;x=(x^(x>>>13))*2654435761>>>0;let sh=0;try{sh=+(localStorage.getItem("li_inspo_"+k)||0)}catch(e){}return(x+sh)%n}
