@@ -1,4 +1,4 @@
-const C="lockin-v28";const F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","inspo/1.jpg","inspo/2.jpg","inspo/3.jpg","inspo/4.jpg","inspo/5.jpg","inspo/6.jpg","inspo/7.jpg"];
+const C="lockin-v29";const F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","inspo/1.jpg","inspo/2.jpg","inspo/3.jpg","inspo/4.jpg","inspo/5.jpg","inspo/6.jpg","inspo/7.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request,e.request.mode==="navigate"||/index\.html|\/$/.test(e.request.url)?{cache:"no-store"}:{}).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp)).catch(()=>{});return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match("index.html"))))});
