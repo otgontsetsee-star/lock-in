@@ -637,6 +637,23 @@ nav.tabs .in{background:rgba(255,255,255,.3)!important}
 
 .td{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))!important}
 .td .fab{bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;right:max(16px,calc(50% - 226px))!important;width:56px;height:56px;z-index:21}
+
+/* ===== spacing + scroll perf ===== */
+:root{padding-bottom:0!important}
+body{padding-bottom:0!important}
+.td{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+body::before,body::after{animation:none!important;filter:none!important;will-change:auto}
+body::before{background:
+  radial-gradient(34% 26% at 18% 14%,rgba(164,139,255,.9) 0,transparent 75%),
+  radial-gradient(36% 28% at 88% 30%,rgba(214,201,255,.9) 0,transparent 75%),
+  radial-gradient(40% 30% at 80% 82%,rgba(143,114,255,.85) 0,transparent 75%),
+  radial-gradient(36% 28% at 10% 62%,rgba(195,178,255,.85) 0,transparent 75%)!important}
+.td .tl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.5))!important}
+.box{-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+.td .hero::before{animation:none!important}
+.td .tile{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.inspo2,.in3-b,.in3-tag{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .td .tl{background:linear-gradient(160deg,rgba(44,36,88,.82),rgba(26,20,54,.78))!important}}
 </style>
 
 <div class="wrap" id="app"><div class="loading">Ачаалж байна…</div></div>
