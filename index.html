@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#ECEBE7">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Lock In">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"><link rel="icon" href="icon-192.png">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;-webkit-tap-highlight-color:transparent}img{max-width:100%}[hidden]{display:none!important}
 
 
@@ -782,7 +782,7 @@ function startAlarm(){stopAlarm();alStop=Date.now()+60000;try{actx?.resume()}cat
   alLoop=setInterval(()=>{if(Date.now()>alStop){stopAlarm();return}chime();try{navigator.vibrate?.([500,200,500])}catch(e){}},3500)}
 function stopAlarm(){clearInterval(alLoop);alLoop=null;try{navigator.vibrate?.(0)}catch(e){}}
 async function notify(b){try{if(!("Notification" in window)||Notification.permission!=="granted")return;const r=await navigator.serviceWorker?.getRegistration();
-  const opt={body:b.why||"Цаг боллоо",icon:"icon-192.png?v=3",badge:"icon-192.png?v=3",tag:"lockin-"+b.id,renotify:true,requireInteraction:true,vibrate:[500,200,500,200,500],silent:false};
+  const opt={body:b.why||"Цаг боллоо",icon:"icon-192.png?v=4",badge:"icon-192.png?v=4",tag:"lockin-"+b.id,renotify:true,requireInteraction:true,vibrate:[500,200,500,200,500],silent:false};
   r?r.showNotification("⏰ "+fromMin(b.t)+" · "+b.name,opt):new Notification("⏰ "+fromMin(b.t)+" · "+b.name,opt)}catch(e){}}
 function soundOn(){try{return localStorage.getItem("li_sound")==="1"}catch(e){return false}}
 const VAPID_PUB="BFG14P4JpcK7RupqMPNDXwAt-_NEZ8H_wjbbX6fkBZOb1z_MbZnuoWB3V9YOeKsWqr4ulEqfX0sPncsmRxzpUEA";
