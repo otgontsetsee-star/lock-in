@@ -94,6 +94,9 @@
 .cp-bar{height:6px;border-radius:3px;background:var(--tint);overflow:hidden;margin:4px 0 6px}.cp-bar i{display:block;height:100%;background:#7B61FF}
 .cp-sum{font-size:12.5px;font-weight:700;color:var(--soft);margin-bottom:4px}
 .cp-r i{font-size:12px}.cp-t small{white-space:nowrap}
+.ge-f{display:flex;flex-direction:column;gap:5px}.ge-f span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.ge-f input,.ge-f textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box;-webkit-appearance:none;resize:none}
+.ge-ph{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;border:1px solid var(--rule)}.ge-n{font-weight:800;font-size:13px;color:var(--sig)}.ge-msg{color:#d4463b;font-size:13px;font-weight:700}.ge-msg:empty{display:none}.ge-save{width:100%;padding:13px;font-size:15px}
 .cp-more{width:100%;border:0;background:var(--tint);color:var(--ink);font-weight:800;font-size:13px;border-radius:14px;padding:10px;margin-top:10px}
 
 /* ===== glassmorphism ===== */
@@ -682,13 +685,19 @@ body::after{animation:spheres2 16s ease-in-out infinite alternate!important;will
 <script>
 (function(){
 "use strict";
-const PHASES=[
+const DEF_PHASES=[
   {short:"Арга сурах",what:"SiriusFx: Анхан шат 4 → дүрмээ 1 хуудсанд → Educational Webinars 24 (32 өдөр)",start:"2026-12-17",end:"2027-01-22"},
   {short:"Арга батлах",what:"100 backtest + demo дээр 20 trade, дүрмээ 90%+ дагах",start:"2027-01-23",end:"2027-02-22"},
   {short:"Жинхэнэ данс",what:"$100 данс, trade бүрт 1% эрсдэл, 60 trade",start:"2027-02-23",end:"2027-04-11"},
   {short:"$1000",what:"Трейдингээр $1000 олох",start:"2027-04-12",end:"2027-09-30"}
 ];
-const DEADLINE="2027-02-22T23:59:59", RACE_START="2026-12-17T00:00:00", DREAM_END="2027-09-30";
+const RACE_START="2026-12-17T00:00:00", DREAM_END="2027-09-30";
+const DEF_GOAL={dream:"35 насандаа тэрбумтан, гэр бүлтэйгээ аялах",goal:"Сард $2,500 ашиг олдог трейдер",deadline:"2027-02-22"};
+let PHASES=DEF_PHASES.slice(),DEADLINE=DEF_GOAL.deadline+"T23:59:59",G=Object.assign({},DEF_GOAL);
+function applyGoal(){const g=(state&&state.goal)||{};G=Object.assign({},DEF_GOAL,g);
+  const src=Array.isArray(g.phases)&&g.phases.length?g.phases:DEF_PHASES;let st=RACE_START.slice(0,10);
+  PHASES=src.map(x=>{const o={short:x.short||"Шат",what:x.what||"",start:st,end:x.end>=st?x.end:st};st=addDays(o.end,1);return o});
+  DEADLINE=G.deadline+"T23:59:59"}
 const pad=n=>String(n).padStart(2,"0");
 const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const todayKey=()=>keyOf(new Date());
@@ -897,9 +906,9 @@ function propGold(sx,sy){const P=isoP(sx,sy,6.5);let s="";const bar=(x,y,z)=>box
 function viewMountain(){const f=progressFrac(),e=expectedFrac(),fp=Math.round(f*100),ep=Math.round(e*100),diff=fp-ep,k=todayKey();
   const R=112,CIRC=2*Math.PI*R,ARC=CIRC*.75,cx=160,cy=150;
   const ang=t=>(135+270*t)*Math.PI/180,pt=(t,r)=>[cx+r*Math.cos(ang(t)),cy+r*Math.sin(ang(t))];
-  const MS=[["01.22","COURSE","2027-01-22","Finish the course"],["02.22","MY EDGE","2027-02-22","Build my edge"],["04.11","GO LIVE","2027-04-11","Go live · $100"],["09.30","$1000","2027-09-30","First $1000"]];
+  const MS=PHASES.slice(0,4).map(x=>[dot(x.end).slice(5),x.short.toUpperCase().slice(0,12),x.end,x.short]);
   const seg=(t0,t1,col,w)=>t1<=t0?"":`<circle r="${R}" fill="none" style="stroke:${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(ARC*(t1-t0)).toFixed(1)} ${CIRC.toFixed(1)}" transform="translate(${cx} ${cy}) rotate(${135+270*t0})"/>`;
-  const dots=MS.map(([d,n],i)=>{const t=(i+1)/4,[x,y]=pt(t,R),[lx,ly]=pt(t,R+30),dn=f>=t-1e-6,key=i===1;
+  const dots=MS.map(([d,n],i)=>{const t=(i+1)/4,[x,y]=pt(t,R),[lx,ly]=pt(t,R+30),dn=f>=t-1e-6,key=MS[i][2]===G.deadline;
     return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${key?7:5.5}" style="fill:${dn||key?"#7B61FF":"var(--paper)"};stroke:var(--ink)" stroke-width="2"/>
     <text x="${lx.toFixed(1)}" y="${(ly-2).toFixed(1)}" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="11" font-weight="800" style="fill:var(--ink)">${dn?"✓ ":""}${d}</text>
     <text x="${lx.toFixed(1)}" y="${(ly+10).toFixed(1)}" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1" style="fill:var(--soft)">${n}</text>`}).join("");
@@ -930,27 +939,27 @@ function sheetDream(){
    <text x="${X(p[0]).toFixed(1)}" y="222" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="800" fill="var(--ink)">${p[0]}</text>`).join("")}
    <text x="${X(35)-8}" y="${Y(1)+4}" text-anchor="end" font-family="Manrope,sans-serif" font-size="11" font-weight="800" fill="var(--ink)">$1B</text>
    <line x1="16" x2="304" y1="206" y2="206" stroke="var(--rule)"/></svg>`;
-  return[h("div",{class:"sh-big"},"35 насандаа",h("br"),h("b",{},"$1,000,000,000")),
+  return[G.dream===DEF_GOAL.dream?h("div",{class:"sh-big"},"35 насандаа",h("br"),h("b",{},"$1,000,000,000")):h("div",{class:"sh-big"},h("b",{},G.dream)),
     P_("Гэр бүлтэйгээ хүссэн газраа аялдаг, эд баялаг дүүрэн, бусдад туслах чадалтай амьдрал."),
     svgEl(fig),h("div",{class:"sh-cap"},"Нас тус бүрийн шат"),
     h("ol",{class:"sh-steps"},pts.map(p=>h("li",{},h("b",{},p[0]+" нас · "+p[1]),h("span",{},p[2])))),
     h("div",{class:"sh-note"},h("b",{},"Шударга үнэн: "),"Тэрбумыг зөвхөн трейдингээр хийх нь бараг байхгүй. Ийм баялаг ",h("b",{},"компани бүтээж, хөрөнгө эзэмшиж")," бий болдог. Тиймээс трейдинг бол эхний хөдөлгүүр: эндээс ",h("b",{},"хөрөнгө, сахилга, шийдвэр гаргах чадвар")," чинь бий болно. Дараа нь трейдинг + дизайн чадвараа нэгтгэн бизнес эхлүүлнэ.")]}
-function sheetDeadline(){const dl=dayDiff(todayKey(),"2027-02-22"),tot=dayDiff("2026-12-17","2027-02-22"),pc=Math.min(100,Math.max(0,(tot-dl)/tot*100));
-  return[h("div",{class:"sh-big"},h("b",{},"2027.02.22")),h("div",{class:"sh-count"},h("b",{},Math.max(0,dl)),h("span",{}," өдөр үлдсэн")),
+function sheetDeadline(){const dl=dayDiff(todayKey(),G.deadline),tot=Math.max(1,dayDiff(RACE_START.slice(0,10),G.deadline)),pc=Math.min(100,Math.max(0,(tot-dl)/tot*100));
+  return[h("div",{class:"sh-big"},h("b",{},dot(G.deadline))),h("div",{class:"sh-count"},h("b",{},Math.max(0,dl)),h("span",{}," өдөр үлдсэн")),
     h("div",{class:"bar"},h("i",{style:`width:${pc.toFixed(0)}%`})),
-    P_("Энэ өдөр гэхэд би ",h("b",{},"сард $2,500 ашиг олох чадвартай трейдер")," болсон байна."),
-    h("div",{class:"sh-note"},"$2,500-ыг энэ өдөр олох биш. Энэ бол ",h("b",{},"чадвар бүрдэх өдөр"),". Хөрөнгө томрох тусам $2,500 ирнэ."),
-    h("div",{class:"sh-cap"},"02.22-нд хүрсэн гэж тооцох шалгуур"),
+    P_("Энэ өдөр гэхэд би ",h("b",{},G.goal)," болсон байна."),
+    h("div",{class:"sh-cap"},dot(G.deadline).slice(5)+"-нд хүрсэн гэж тооцох шалгуур"),
     h("ul",{class:"sh-check"},["SiriusFx: 4 хичээл + 24 webinar үзсэн","Арга барилаа 1 хуудсанд бичсэн","100 backtest хийсэн","Demo дээр 20 trade хийсэн","Дүрмээ 90%+ дагасан"].map(t=>h("li",{},t)))]}
-function sheetGoal(){const rows=[["Одоо",100,10,"$10"],["Өөрийн данс",25000,10,"$2,500"],["Өөрийн данс",50000,5,"$2,500"],["Том данс",100000,2.5,"$2,500"]];
+function sheetGoal(){if(G.goal!==DEF_GOAL.goal)return[h("div",{class:"sh-big"},h("b",{},G.goal)),P_("Deadline: ",h("b",{},dot(G.deadline))," гэхэд хүрнэ.")];const rows=[["Одоо",100,10,"$10"],["Өөрийн данс",25000,10,"$2,500"],["Өөрийн данс",50000,5,"$2,500"],["Том данс",100000,2.5,"$2,500"]];
   const fig=`<svg viewBox="0 0 320 170">${rows.map((r,i)=>{const w=Math.max(3,Math.log10(r[1])/5*196),y=12+i*40;return `<text x="0" y="${y+9}" font-family="Manrope,sans-serif" font-size="9.5" font-weight="700" fill="var(--soft)">${r[0]} · ${r[2]}%/сар</text>
    <rect x="0" y="${y+15}" width="${w.toFixed(1)}" height="14" rx="7" fill="${i?"var(--ink)":"var(--rule)"}"/><text x="${(w+8).toFixed(1)}" y="${y+26}" font-family="Manrope,sans-serif" font-size="11" font-weight="800" fill="var(--ink)">$${r[1].toLocaleString("en")} → ${r[3]}</text>`}).join("")}</svg>`;
   return[h("div",{class:"sh-big"},"Сард ",h("b",{},"$2,500")," цэвэр ашиг"),
     P_("Хүрсэн гэж тооцох: ",h("b",{},"3 сар дараалан")," сар бүр $2,500-аас дээш ашиг, дүрмээ 90%+ дагасан."),
     h("div",{class:"sh-cap"},"Ашиг = Хөрөнгө × Сарын өгөөж"),svgEl(fig),
     h("div",{class:"sh-note"},"Мэргэжлийн трейдерүүд сард ",h("b",{},"2–5%")," олдог. Тиймээс $2,500 хүрэх гол түлхүүр бол ",h("b",{},"том данс"),", харин том данс авах түлхүүр бол ",h("b",{},"батлагдсан арга барил ба сахилга"),".")]}
-function sheetPlan(){const ph=[["12.17 – 01.22","Арга сурах","SiriusFx: 4 хичээл + 24 webinar, өдөрт 1. Дүрмээ 1 хуудсанд бичнэ."],["01.23 – 02.22","Арга батлах ★","100 backtest + 20 demo trade. Дүрэм 90%+. Энэ бол DEADLINE."],["02.23 – 04.11","Жинхэнэ данс","$100 данс, trade бүрт 1% эрсдэл, 60 trade."],["04.12 – 09.30","Өсгөх","Анхны $1000 ашиг. Том данс авах бэлтгэл."],["2027 оны сүүл","$2,500/сар","Том дансаар сард 2.5%. 3 сар дараалан."]];
-  return[h("div",{class:"sh-big"},h("b",{},"5")," шат, 1 чиглэл"),h("div",{class:"sh-tl"},ph.map((p,i)=>h("div",{class:"sh-tli"+(i===1?" key":"")},h("i"),h("div",{},h("span",{},p[0]),h("b",{},p[1]),h("p",{},p[2])))))]}
+function sheetPlan(){const ph=PHASES.map(x=>[dot(x.start).slice(5)+" – "+dot(x.end).slice(5),x.short+(x.end===G.deadline?" ★":""),x.what]);
+  return[h("div",{class:"sh-big"},h("b",{},ph.length)," шат, 1 чиглэл"),h("div",{class:"sh-tl"},ph.map((p,i)=>h("div",{class:"sh-tli"+(PHASES[i].end===G.deadline?" key":"")},h("i"),h("div",{},h("span",{},p[0]),h("b",{},p[1]),h("p",{},p[2]))))),
+    h("button",{class:"cp-more",onclick:()=>openSheet("edit")},"✎ Засах")]}
 function sheetStrategy(){const blocks=[[7,7.15,"Бос","var(--sage)"],[7.17,8.17,"Бясалгал","var(--lav)"],[8.33,8.67,"Дасгал","var(--sage)"],[11,13,"LOCK IN · сурах","#7B61FF"],[13.5,14,"Хоол","var(--blush)"],[15,16,"Бясалгал","var(--lav)"],[16,18,"LOCK IN · зах","#7B61FF"],[18.25,18.6,"Цэвэрлэх","var(--blush)"],[19,19.5,"Ном","#E6E0FF"],[20,22,"Кино","var(--mint)"],[23,24,"Бясалгал","var(--lav)"]];
   const X=t=>20+(t-7)/17*280;
   const fig=`<svg viewBox="0 0 320 92"><rect x="20" y="22" width="280" height="30" rx="8" fill="var(--tint)"/>${blocks.map(b=>`<rect x="${X(b[0]).toFixed(1)}" y="22" width="${(X(b[1])-X(b[0])).toFixed(1)}" height="30" rx="5" fill="${b[3]}"/>`).join("")}
@@ -969,10 +978,26 @@ function sheetDiscipline(){const ok=tc&&tc.all&&tc.all.okPct!=null?tc.all.okPct:
     h("div",{class:"sh-cap"},"Хэмжүүр"),
     h("div",{class:"sh-grid"},[["Дүрэм дагалт",(ok!=null?ok+"%":"—")+" → 90%"],["ЗААВАЛ зуршил","7 хоногт 85%+"],["LOCK IN","өдөрт 4 цаг"]].map(x=>h("div",{},h("b",{},x[1]),h("span",{},x[0])))),
     h("div",{class:"sh-note"},h("b",{},"Зөрчвөл: "),"шалтаг бичихгүй, өөрийгөө загнахгүй. Дараагийн өдөр л буцаад эхэлнэ. Зуршил 66 хоногт тогтдог, гол нь тасралтгүй эргэж ирэх.")]}
-function sheetMake(){const L=[["Мөрөөдөл","35 насандаа тэрбумтан, гэр бүлтэйгээ аялах"],["Deadline","2027.02.22"],["Зорилго","Сард $2,500 ашиг"],["Төлөвлөгөө","5 шат"],["Стратеги","Өдөрт 2 LOCK IN, 1% эрсдэл"],["Сахилга","7 дүрэм, өдөр бүр"]];
+function sheetMake(){const L=[["Мөрөөдөл",G.dream],["Deadline",dot(G.deadline)],["Зорилго",G.goal],["Төлөвлөгөө",PHASES.length+" шат"],["Стратеги","Өдөрт 2 LOCK IN, 1% эрсдэл"],["Сахилга","7 дүрэм, өдөр бүр"]];
   return[h("div",{class:"sh-big"},"You're going to ",h("b",{},"make it")),h("div",{class:"sh-eq"},L.map((l,i)=>h("div",{},h("span",{},(i?"+ ":"")+l[0]),h("b",{},l[1])))),
     P_("Бүх хэсэг бэлэн. Одоо үлдсэн зүйл бол ",h("b",{},"өнөөдрийн 2 LOCK IN"),".")]}
-const SHEETS={dream:["Мөрөөдөл",sheetDream],deadline:["Deadline",sheetDeadline],goal:["Зорилго",sheetGoal],plan:["Төлөвлөгөө",sheetPlan],strategy:["Стратеги",sheetStrategy],discipline:["Сахилга бат",sheetDiscipline],make:["Чи хүрнэ",sheetMake]};
+function sheetEdit(){const g=G,ph=PHASES.map(x=>({...x}));
+  const fld=(lab,el)=>h("label",{class:"ge-f"},h("span",{},lab),el);
+  const dream=h("textarea",{rows:"2"});dream.value=g.dream;
+  const goal=h("input",{type:"text"});goal.value=g.goal;
+  const dl=h("input",{type:"date"});dl.value=g.deadline;
+  const rows=ph.map((x,i)=>{const n=h("input",{type:"text"});n.value=x.short;const w=h("input",{type:"text",placeholder:"Юу хийх вэ"});w.value=x.what;const e=h("input",{type:"date"});e.value=x.end;
+    return{n,w,e,el:h("div",{class:"ge-ph"},h("div",{class:"ge-n"},"Шат "+(i+1)),fld("Нэр",n),fld("Юу хийх",w),fld("Дуусах өдөр",e))}});
+  const msg=h("div",{class:"ge-msg"});
+  const save=()=>{const P=rows.map(r=>({short:r.n.value.trim()||"Шат",what:r.w.value.trim(),end:r.e.value}));
+    let prev=RACE_START.slice(0,10);for(let i=0;i<P.length;i++){if(!P[i].end||P[i].end<prev){msg.textContent="Шат "+(i+1)+"-ийн дуусах өдөр өмнөх шатнаас хойш байх ёстой.";return}prev=addDays(P[i].end,1)}
+    if(!dl.value){msg.textContent="Deadline өдрөө сонго.";return}
+    state.goal={dream:dream.value.trim()||DEF_GOAL.dream,goal:goal.value.trim()||DEF_GOAL.goal,deadline:dl.value,phases:P};
+    saveState();applyGoal();const x=document.getElementById("shx");if(x)x.click();render()};
+  const reset=()=>{delete state.goal;saveState();applyGoal();const x=document.getElementById("shx");if(x)x.click();render()};
+  return[fld("Мөрөөдөл",dream),fld("Зорилго",goal),fld("Deadline",dl),h("div",{class:"sh-cap"},"Төлөвлөгөөний шатууд"),...rows.map(r=>r.el),msg,
+    h("button",{class:"btn i ge-save",id:"gesave",onclick:save},"Хадгалах"),h("button",{class:"cp-more",onclick:reset},"Анхны зорилго руу буцаах")]}
+const SHEETS={edit:["Зорилгоо засах",sheetEdit],dream:["Мөрөөдөл",sheetDream],deadline:["Deadline",sheetDeadline],goal:["Зорилго",sheetGoal],plan:["Төлөвлөгөө",sheetPlan],strategy:["Стратеги",sheetStrategy],discipline:["Сахилга бат",sheetDiscipline],make:["Чи хүрнэ",sheetMake]};
 function openSheet(key){const [title,fn]=SHEETS[key];let bg=document.getElementById("shbg");if(!bg){bg=h("div",{id:"shbg",class:"sh-bg"});document.body.append(bg)}
   const close=()=>{if(bg.classList.contains("out"))return;bg.classList.add("out");setTimeout(()=>{bg.hidden=true;bg.classList.remove("out");bg.replaceChildren();document.body.style.overflow=""},280)};
   bg.onclick=e=>{if(e.target===bg)close()};
@@ -990,11 +1015,11 @@ function coursePlan(c){const L=c.lessons||0,WD2=["Ня","Да","Мя","Лх","П
 function viewGoal(){const k=todayKey(),p=curPhase(),c=state.c,bs=blocks(k),d=getDay(k);
   const tot=new Date(DEADLINE)-new Date(RACE_START),pct=Math.min(100,Math.max(0,(new Date()-new Date(RACE_START))/tot*100));
   clockD=h("div",{class:"d"},"0",h("small",{},"өдөр")); clockT=h("div",{class:"t"}); paintClock();
-  const hero=h("section",{class:"box hero"},h("div",{class:"k"},"Deadline · 2027.02.22 хүртэл"),clockD,clockT,
-    h("div",{class:"g"},"Сард ",h("b",{},"$2,500")," ашиг олдог трейдер"),h("div",{class:"bar"},h("i",{style:`width:${pct.toFixed(1)}%`})),
+  const hero=h("section",{class:"box hero"},h("div",{class:"k"},(k>G.deadline?"Deadline өнгөрсөн · ":"Deadline · ")+dot(G.deadline)+(k>G.deadline?"":" хүртэл")),clockD,clockT,
+    h("div",{class:"g"},h("b",{},G.goal)),k>G.deadline?h("button",{class:"cp-more",id:"newdl",onclick:()=>openSheet("edit")},"Шинэ deadline тавих →"):null,h("div",{class:"bar"},h("i",{style:`width:${pct.toFixed(1)}%`})),
     h("div",{class:"meta"},h("span",{},pct.toFixed(0)+"% хугацаа өнгөрсөн"),h("span",{},"Цаг зогсохгүй")));
   const formula=h("section",{class:"box"},h("div",{class:"k"},"Чиний зарчим"),
-    h("div",{class:"formula"},...[["dream","Мөрөөдөл","+"],["deadline","Deadline","="],["goal","Зорилго","+"],["plan","Төлөвлөгөө","="],["strategy","Стратеги","+"],["discipline","Сахилга","="],["make","Чи хүрнэ",""]].flatMap(([k2,t,op])=>[h("button",{class:"fbtn"+(k2==="make"?" end":""),id:"f-"+k2,onclick:()=>openSheet(k2)},t),op?h("b",{},op):null])),h("div",{class:"fhint"},"Товч бүр дээр дарж дэлгэрэнгүйг уншаарай"));
+    h("div",{class:"formula"},...[["dream","Мөрөөдөл","+"],["deadline","Deadline","="],["goal","Зорилго","+"],["plan","Төлөвлөгөө","="],["strategy","Стратеги","+"],["discipline","Сахилга","="],["make","Чи хүрнэ",""]].flatMap(([k2,t,op])=>[h("button",{class:"fbtn"+(k2==="make"?" end":""),id:"f-"+k2,onclick:()=>openSheet(k2)},t),op?h("b",{},op):null])),h("div",{class:"fhint"},"Товч бүр дээр дарж дэлгэрэнгүйг уншаарай"),h("button",{class:"cp-more",id:"goaledit",onclick:()=>openSheet("edit")},"✎ Зорилгоо засах"));
   const lv=(n,en,mn,...kids)=>h("section",{class:"lv c"+n},h("div",{class:"n"},pad(n)),h("div",{class:"b"},h("div",{class:"lab"},h("b",{},en),h("span",{},mn)),...kids));
   const crit=[["Хичээл бүгдийг үзсэн",c.lessonTotal?c.lessons+"/"+c.lessonTotal:"—",c.lessonTotal>0&&c.lessons>=c.lessonTotal],["Дүрмээ 1 хуудсанд бичсэн",c.rules?"✓":"—",c.rules],["Backtest",c.backtest+"/100",c.backtest>=100],["Demo trade",c.demo+"/20",c.demo>=20],["Дүрэм дагалт 90%+",tc&&tc.all&&tc.all.okPct!=null?tc.all.okPct+"%":"—",!!(tc&&tc.all&&tc.all.okPct>=90)]];
   const plan=PHASES.map((x,i)=>{const st=phaseDone(i)?"done":i===p?(k>x.end?"late":"cur"):"";const left=dayDiff(k,x.end);
@@ -1169,7 +1194,7 @@ async function boot(){const c=window.claude;let db=null,user=null;
   store=(db&&id)?dbStore(db,id):localStore();let first=true;
   await store.start(s=>{if(s&&s.v===2)state=clone(s);else if(first){state=defaultState();saveState()}first=false;render()},m=>{days=m||{};render()});
   if(!state){state=defaultState();saveState()}
-  if(!state.courseV){state.courseV=1;state.c.lessons=0}if(state.courseV<2){state.courseV=2;state.c.lessonTotal=36;saveState()}if(state.courseV<3){state.courseV=3;state.start="2026-12-17";state.c.lessons=0;state.c.rules=false;saveState()}
+  if(!state.courseV){state.courseV=1;state.c.lessons=0}if(state.courseV<2){state.courseV=2;state.c.lessonTotal=36;saveState()}applyGoal();if(state.courseV<3){state.courseV=3;state.start="2026-12-17";state.c.lessons=0;state.c.rules=false;saveState()}
   render();setInterval(paintClock,1000);setInterval(checkAlarm,15000);checkAlarm();
   setInterval(()=>{if(OV().hidden)render()},60000)}
 boot();
