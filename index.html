@@ -102,11 +102,11 @@
 .orbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px}
 .orb-b{border:0;background:none;padding:0;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .orb-b b{font-size:11px;font-weight:800;color:var(--sig);margin-top:2px}.orb-b small{font-size:10px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.orb-a{width:46px;height:46px;display:block}.orb-a.big{width:96px;height:96px;flex:none}.orb{width:100%;height:100%;display:block}
-.orb .lq{transform:translateY(var(--ly))}.orb .lq.rise{animation:orise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.orb-a{width:52px;height:52px;display:block}.orb-a.big{width:96px;height:96px;flex:none}.orb{width:100%;height:100%;display:block}
+.orb .lq{transform:translateY(var(--ly))}
 @keyframes orise{from{transform:translateY(100px)}to{transform:translateY(var(--ly))}}
-.orb .wv{animation:owv 2.8s linear infinite}.orb .wv.w2{animation-duration:4.4s;animation-direction:reverse}
-@keyframes owv{from{transform:translateX(0)}to{transform:translateX(-50px)}}
+.orb .wv{animation:owv 6s linear infinite}.orb .wv.w2{animation-duration:9s;animation-direction:reverse}
+@keyframes owv{from{transform:translateX(0)}to{transform:translateX(-46px)}}
 .cal-nm{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .cal-top{display:flex;align-items:center;gap:16px}.cal-st span{display:flex;align-items:center;white-space:nowrap}.cal-st{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft);margin-top:6px}
 .lg{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.lg.full{background:var(--sig)}.lg.part{background:conic-gradient(var(--sig) 50%,var(--tint) 0)}.lg.miss{background:var(--rule)}
@@ -1118,6 +1118,7 @@ const MN=k=>(+k.slice(5,7))+"-р сар";
 const OLAB={wake:"Босох",med1:"Бясалгал 1",move:"Дасгал",study:"Хичээл",food:"Хоол",med2:"Бясалгал 2",market:"Зах зээл",clean:"Цэвэрлэх",read:"Ном",med3:"Бясалгал 3",sleep:"Унтах"};
 const isDone=(k,id)=>{const d=days[k];return!!(d&&d.done&&d.done[id])};
 const OGRP={sleep:["wake","sleep"],med:["med1","med2","med3"]};OLAB.sleep="Нойр";OLAB.med="Бясалгал";
+const ORB_KEEP=["sleep","med","move","read"];
 const orbIds=id=>OGRP[id]||[id];
 const orbScore=(k,id)=>{const ids=orbIds(id);return ids.filter(x=>isDone(k,x)).length/ids.length};
 function taskMonth(id,off){const t=new Date(),f=new Date(t.getFullYear(),t.getMonth()+off,1),ms=keyOf(f),me=keyOf(new Date(f.getFullYear(),f.getMonth()+1,0)),tk=todayKey();
@@ -1125,16 +1126,24 @@ function taskMonth(id,off){const t=new Date(),f=new Date(t.getFullYear(),t.getMo
   let sum=0,part=0;for(let k=st;k<=me;k=addDays(k,1)){n++;const sc=orbScore(k,id);sum+=sc;if(sc>=1)dn++;else if(sc>0){if(k<=tk)part++}else if(k<tk)miss++}
   return{ms,me,st,n,dn,part,miss,f:n?sum/n:0}}
 let orbAnim=true;
-function orbSVG(f){const id="ob"+Math.random().toString(36).slice(2,7),y=92-Math.max(0,Math.min(1,f))*84;
-  const wave=a=>{let d=`M-10,${a}`;for(let x=-10;x<200;x+=25)d+=` q12.5,${-a*1.5} 25,0`;return d+` V140 H-10Z`};
-  return `<svg viewBox="0 0 100 100" class="orb" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="44"/></clipPath>
-   <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9A8FF"/><stop offset="1" stop-color="#6B4EF0"/></linearGradient>
-   <radialGradient id="${id}r" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#E6E0FF" stop-opacity=".5"/></radialGradient></defs>
-   <circle cx="50" cy="50" r="44" fill="url(#${id}r)"/>
-   <g clip-path="url(#${id})"><g class="lq${orbAnim?" rise":""}" style="--ly:${y.toFixed(1)}px"><g class="wv w2"><path d="${wave(3)}" fill="#C9BEFF" opacity=".75"/></g><g class="wv"><path d="${wave(4)}" transform="translate(0,2)" fill="url(#${id}g)"/></g></g></g>
-   <circle cx="50" cy="50" r="44" fill="none" stroke="var(--sig)" stroke-opacity=".35" stroke-width="1.6"/>
-   <ellipse cx="34" cy="26" rx="12" ry="7" fill="#fff" opacity=".7" transform="rotate(-30 34 26)"/></svg>`}
-function orbsCard(){const ids=[];for(const b of baseBlocks(todayKey())){if(b.reward)continue;const g=b.id==="wake"||b.id==="sleep"?"sleep":/^med\d$/.test(b.id)?"med":b.id;if(!ids.includes(g))ids.push(g)}
+function orbSVG(f){const id="ob"+Math.random().toString(36).slice(2,7),ff=Math.max(0,Math.min(1,f)),y=94-ff*88;
+  const wave=(a,l)=>{let d=`M-20,0`;for(let x=-20;x<220;x+=l)d+=` q${l/2},${-a} ${l},0`;return d+` V120 H-20Z`};
+  const crest=(a,l)=>{let d=`M-20,0`;for(let x=-20;x<220;x+=l)d+=` q${l/2},${-a} ${l},0`;return d};
+  return `<svg viewBox="0 0 100 100" class="orb" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="45"/></clipPath>
+   <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C86FF" stop-opacity=".78"/><stop offset=".55" stop-color="#7457F2" stop-opacity=".9"/><stop offset="1" stop-color="#4A2FC8"/></linearGradient>
+   <radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".94" stop-color="#C9BEFF" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></radialGradient>
+   <radialGradient id="${id}d" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+   <circle cx="50" cy="50" r="45" fill="rgba(150,130,255,.07)"/>
+   <g clip-path="url(#${id})">${ff>0?`<g class="lq" style="--ly:${y.toFixed(1)}px">
+     <g class="wv w2"><path d="${wave(2.2,46)}" transform="translate(-23,-.5)" fill="#B3A2FF" opacity=".35"/></g>
+     <g class="wv"><path d="${wave(1.6,46)}" transform="translate(0,1.5)" fill="url(#${id}g)"/><path d="${crest(1.6,46)}" transform="translate(0,1.5)" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".9"/></g>
+     <ellipse cx="50" cy="${(100-y+2).toFixed(1)}" rx="30" ry="6" fill="url(#${id}d)"/></g>`:""}</g>
+   <circle cx="50" cy="50" r="45" fill="url(#${id}r)"/>
+   <circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".8"/>
+   <path d="M24,34 A30,30 0 0 1 44,16" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.2" stroke-linecap="round"/>
+   <circle cx="22" cy="44" r="1.6" fill="#fff" opacity=".6"/>
+   <path d="M62,86 A36,36 0 0 0 80,72" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/></svg>`}
+function orbsCard(){const ids=[];for(const b of baseBlocks(todayKey())){if(b.reward)continue;const g=b.id==="wake"||b.id==="sleep"?"sleep":/^med\d$/.test(b.id)?"med":b.id;if(!ids.includes(g)&&ORB_KEEP.includes(g))ids.push(g)}
   const grid=h("div",{class:"orbs"},ids.map(id=>{const m=taskMonth(id,0),a=h("span",{class:"orb-a"});a.innerHTML=orbSVG(m.f);
     return h("button",{class:"orb-b",id:"orb-"+id,onclick:()=>{calOff=0;calTask=id;openSheet("month")}},a,h("b",{},Math.round(m.f*100)+"%"),h("small",{},OLAB[id]||id))}));
   orbAnim=false;
