@@ -97,17 +97,17 @@
 .ge-f{display:flex;flex-direction:column;gap:5px}.ge-f span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .ge-f input,.ge-f textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box;-webkit-appearance:none;resize:none}
 .ge-ph{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;border:1px solid var(--rule)}.ge-n{font-weight:800;font-size:13px;color:var(--sig)}.ge-msg{color:#d4463b;font-size:13px;font-weight:700}.ge-msg:empty{display:none}.ge-save{width:100%;padding:13px;font-size:15px}
-.jarc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.7);border-radius:26px;padding:12px 18px 12px 12px;margin:0 0 12px;background:var(--glass,rgba(255,255,255,.55));color:var(--ink);font:inherit;box-shadow:0 10px 26px rgba(110,80,220,.14);position:relative}
-.jar-art{width:86px;flex:none}.jar-art.big{width:110px}.jar{width:100%;height:auto;display:block;overflow:visible}
-.jar .lq{transform:translateY(var(--ly))}.jar .lq.rise{animation:jrise 1.6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes jrise{from{transform:translateY(152px)}to{transform:translateY(var(--ly))}}
-.jar .wv{animation:jwv 3.2s linear infinite}.jar .wv.w2{animation-duration:5s;animation-direction:reverse}
-@keyframes jwv{from{transform:translateX(0)}to{transform:translateX(-60px)}}
-.jar .bub{animation:jbub 4s ease-in infinite;transform-box:fill-box}.jar .bub.b2{animation-delay:1.7s}
-@keyframes jbub{0%{transform:translateY(0);opacity:0}20%{opacity:.6}100%{transform:translateY(-70px);opacity:0}}
-.jar-t{display:flex;flex-direction:column;gap:2px;min-width:0}.jar-l{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.jar-v{font-family:Doto,Manrope,monospace;font-size:44px;font-weight:800;line-height:1;color:var(--sig)}.jar-v small{font-size:20px;margin-left:2px}
-.jar-s{font-size:13px;color:var(--soft)}.jar-s b{color:var(--ink)}.jar-h{font-size:12px;font-weight:800;color:var(--sig);margin-top:4px}
+.orbc{border:1px solid rgba(255,255,255,.7);border-radius:26px;padding:12px 12px 10px;margin:0 0 12px;background:var(--glass,rgba(255,255,255,.55));box-shadow:0 10px 26px rgba(110,80,220,.12);position:relative}
+.orb-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 8px}.orb-h b{font-size:13px;font-weight:800}.orb-h span{font-size:11px;color:var(--soft)}
+.orbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px}
+.orb-b{border:0;background:none;padding:0;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.orb-b b{font-size:11px;font-weight:800;color:var(--sig);margin-top:2px}.orb-b small{font-size:10px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.orb-a{width:46px;height:46px;display:block}.orb-a.big{width:96px;height:96px;flex:none}.orb{width:100%;height:100%;display:block}
+.orb .lq{transform:translateY(var(--ly))}.orb .lq.rise{animation:orise 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes orise{from{transform:translateY(100px)}to{transform:translateY(var(--ly))}}
+.orb .wv{animation:owv 2.8s linear infinite}.orb .wv.w2{animation-duration:4.4s;animation-direction:reverse}
+@keyframes owv{from{transform:translateX(0)}to{transform:translateX(-50px)}}
+.cal-nm{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .cal-top{display:flex;align-items:center;gap:16px}.cal-st span{display:flex;align-items:center;white-space:nowrap}.cal-st{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft);margin-top:6px}
 .lg{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.lg.full{background:var(--sig)}.lg.part{background:conic-gradient(var(--sig) 50%,var(--tint) 0)}.lg.miss{background:var(--rule)}
 .cal-nav{display:flex;align-items:center;justify-content:space-between}.cal-nav button{border:0;background:var(--tint);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:800}.cal-nav button:disabled{opacity:.3}
@@ -1019,7 +1019,7 @@ function sheetEdit(){const g=G,ph=PHASES.map(x=>({...x}));
   const reset=()=>{delete state.goal;saveState();applyGoal();const x=document.getElementById("shx");if(x)x.click();render()};
   return[fld("Мөрөөдөл",dream),fld("Зорилго",goal),fld("Deadline",dl),h("div",{class:"sh-cap"},"Төлөвлөгөөний шатууд"),...rows.map(r=>r.el),msg,
     h("button",{class:"btn i ge-save",id:"gesave",onclick:save},"Хадгалах"),h("button",{class:"cp-more",onclick:reset},"Анхны зорилго руу буцаах")]}
-const SHEETS={month:["Тууштай байдал",sheetMonth],edit:["Зорилгоо засах",sheetEdit],dream:["Мөрөөдөл",sheetDream],deadline:["Deadline",sheetDeadline],goal:["Зорилго",sheetGoal],plan:["Төлөвлөгөө",sheetPlan],strategy:["Стратеги",sheetStrategy],discipline:["Сахилга бат",sheetDiscipline],make:["Чи хүрнэ",sheetMake]};
+const SHEETS={month:["Энэ сар",sheetMonth],edit:["Зорилгоо засах",sheetEdit],dream:["Мөрөөдөл",sheetDream],deadline:["Deadline",sheetDeadline],goal:["Зорилго",sheetGoal],plan:["Төлөвлөгөө",sheetPlan],strategy:["Стратеги",sheetStrategy],discipline:["Сахилга бат",sheetDiscipline],make:["Чи хүрнэ",sheetMake]};
 function openSheet(key){const [title,fn]=SHEETS[key];let bg=document.getElementById("shbg");if(!bg){bg=h("div",{id:"shbg",class:"sh-bg"});document.body.append(bg)}
   const close=()=>{if(bg.classList.contains("out"))return;bg.classList.add("out");setTimeout(()=>{bg.hidden=true;bg.classList.remove("out");bg.replaceChildren();document.body.style.overflow=""},280)};
   bg.onclick=e=>{if(e.target===bg)close()};
@@ -1113,48 +1113,41 @@ function dayScore(k){const d=days[k];if(!d)return 0;const m=blocks(k).filter(b=>
 function lockDay(k){const d=days[k];return!!(d&&d.done&&d.done.study&&d.done.market)}
 function streak(){let k=todayKey(),n=0;if(!lockDay(k))k=addDays(k,-1);while(lockDay(k)&&n<999){n++;k=addDays(k,-1)}return n}
 
-/* ---------- month jar ---------- */
+/* ---------- month orbs ---------- */
 const MN=k=>(+k.slice(5,7))+"-р сар";
-function dayScore(k){const d=days[k];if(!d||!d.done)return 0;const m=blocks(k).filter(b=>b.must);if(!m.length)return 0;return m.filter(b=>d.done[b.id]).length/m.length}
-function monthStats(off){const t=new Date();const f=new Date(t.getFullYear(),t.getMonth()+off,1),ms=keyOf(f),me=keyOf(new Date(f.getFullYear(),f.getMonth()+1,0)),tk=todayKey();
-  const st=state.start>ms?state.start:ms;let n=0,sum=0,full=0,part=0,miss=0;
-  for(let k=st;k<=me;k=addDays(k,1)){n++;const sc=dayScore(k);sum+=sc;if(sc>=1)full++;else if(k<=tk){if(sc>0)part++;else if(k<tk)miss++}}
-  return{ms,me,st,n,full,part,miss,f:n?sum/n:0}}
-let jarAnim=true;
-function jarSVG(f,big){const id="jc"+Math.random().toString(36).slice(2,7),top=40,bot=144,y=bot-Math.max(0,Math.min(1,f))*(bot-top);
-  const wave=a=>{let d=`M0,${a}`;for(let x=0;x<240;x+=30)d+=` q15,${-a*1.6} 30,0`;return d+` V200 H0Z`};
-  const body="M44,20 L44,30 C44,37 18,40 18,60 L18,128 Q18,146 36,146 L84,146 Q102,146 102,128 L102,60 C102,40 76,37 76,30 L76,20 Z";
-  const anim=jarAnim?" rise":"";
-  return `<svg viewBox="0 0 120 152" class="jar${big?" big":""}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath>
-   <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9A8FF"/><stop offset="1" stop-color="#6B4EF0"/></linearGradient></defs>
-   <path d="${body}" fill="rgba(255,255,255,.45)"/>
-   <g clip-path="url(#${id})"><g class="lq${anim}" style="--ly:${y.toFixed(1)}px"><g class="wv w2"><path d="${wave(4)}" fill="#C9BEFF" opacity=".7"/></g><g class="wv"><path d="${wave(5)}" transform="translate(0,3)" fill="url(#${id}g)"/></g></g>
-    <circle cx="40" cy="120" r="3" fill="#fff" opacity=".55" class="bub"/><circle cx="70" cy="132" r="2" fill="#fff" opacity=".5" class="bub b2"/></g>
-   <path d="${body}" fill="none" stroke="var(--sig)" stroke-opacity=".55" stroke-width="2.2"/>
-   <rect x="40" y="12" width="40" height="10" rx="4" fill="var(--sig)" opacity=".85"/>
-   <path d="M30,64 C28,80 28,104 30,124" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg>`}
-function jarCard(){const m=monthStats(0),pc=Math.round(m.f*100);const art=h("div",{class:"jar-art"});art.innerHTML=jarSVG(m.f);
-  const c=h("button",{class:"jarc",id:"jarc",onclick:()=>{calOff=0;calSel=null;openSheet("month")}},art,
-    h("div",{class:"jar-t"},h("span",{class:"jar-l"},MN(m.ms)),h("div",{class:"jar-v"},pc,h("small",{},"%")),
-      h("div",{class:"jar-s"},h("b",{},m.full)," өдөр бүрэн · ",m.n+" өдрөөс"),h("div",{class:"jar-h"},"Календарь харах →")));
-  jarAnim=false;return c}
-let calOff=0,calSel=null;
-function sheetMonth(){const m=monthStats(calOff),tk=todayKey(),f=new Date(m.ms+"T12:00"),lead=(f.getDay()+6)%7,last=+m.me.slice(8);
-  const nav=(d)=>()=>{calOff+=d;calSel=null;openSheet("month")};
+const OLAB={wake:"Босох",med1:"Бясалгал 1",move:"Дасгал",study:"Хичээл",food:"Хоол",med2:"Бясалгал 2",market:"Зах зээл",clean:"Цэвэрлэх",read:"Ном",med3:"Бясалгал 3",sleep:"Унтах"};
+const isDone=(k,id)=>{const d=days[k];return!!(d&&d.done&&d.done[id])};
+function taskMonth(id,off){const t=new Date(),f=new Date(t.getFullYear(),t.getMonth()+off,1),ms=keyOf(f),me=keyOf(new Date(f.getFullYear(),f.getMonth()+1,0)),tk=todayKey();
+  const st=state.start>ms?state.start:ms;let n=0,dn=0,miss=0;
+  for(let k=st;k<=me;k=addDays(k,1)){n++;if(isDone(k,id))dn++;else if(k<tk)miss++}
+  return{ms,me,st,n,dn,miss,f:n?dn/n:0}}
+let orbAnim=true;
+function orbSVG(f){const id="ob"+Math.random().toString(36).slice(2,7),y=92-Math.max(0,Math.min(1,f))*84;
+  const wave=a=>{let d=`M-10,${a}`;for(let x=-10;x<200;x+=25)d+=` q12.5,${-a*1.5} 25,0`;return d+` V140 H-10Z`};
+  return `<svg viewBox="0 0 100 100" class="orb" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="44"/></clipPath>
+   <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9A8FF"/><stop offset="1" stop-color="#6B4EF0"/></linearGradient>
+   <radialGradient id="${id}r" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#E6E0FF" stop-opacity=".5"/></radialGradient></defs>
+   <circle cx="50" cy="50" r="44" fill="url(#${id}r)"/>
+   <g clip-path="url(#${id})"><g class="lq${orbAnim?" rise":""}" style="--ly:${y.toFixed(1)}px"><g class="wv w2"><path d="${wave(3)}" fill="#C9BEFF" opacity=".75"/></g><g class="wv"><path d="${wave(4)}" transform="translate(0,2)" fill="url(#${id}g)"/></g></g></g>
+   <circle cx="50" cy="50" r="44" fill="none" stroke="var(--sig)" stroke-opacity=".35" stroke-width="1.6"/>
+   <ellipse cx="34" cy="26" rx="12" ry="7" fill="#fff" opacity=".7" transform="rotate(-30 34 26)"/></svg>`}
+function orbsCard(){const ids=baseBlocks(todayKey()).filter(b=>!b.reward).map(b=>b.id);
+  const grid=h("div",{class:"orbs"},ids.map(id=>{const m=taskMonth(id,0),a=h("span",{class:"orb-a"});a.innerHTML=orbSVG(m.f);
+    return h("button",{class:"orb-b",id:"orb-"+id,onclick:()=>{calOff=0;calTask=id;openSheet("month")}},a,h("b",{},Math.round(m.f*100)+"%"),h("small",{},OLAB[id]||id))}));
+  orbAnim=false;
+  return h("section",{class:"orbc"},h("div",{class:"orb-h"},h("b",{},MN(todayKey())),h("span",{},"Дээр нь дарж календарь харах")),grid)}
+let calOff=0,calTask="study";
+function sheetMonth(){const id=calTask,m=taskMonth(id,calOff),tk=todayKey(),f=new Date(m.ms+"T12:00"),lead=(f.getDay()+6)%7,last=+m.me.slice(8);
+  const nav=d=>()=>{calOff+=d;openSheet("month")};
   const cells=[];for(let i=0;i<lead;i++)cells.push(h("i",{class:"cd e"}));
-  for(let dd=1;dd<=last;dd++){const k=m.ms.slice(0,8)+pad(dd),sc=dayScore(k),pre=k<m.st,fut=k>tk;
-    const cls="cd"+(pre?" pre":fut?" fut":sc>=1?" full":sc>0?" part":k<tk?" miss":"")+(k===tk?" now":"")+(k===calSel?" sel":"");
-    cells.push(h("button",{class:cls,style:`--p:${Math.round(sc*100)}%`,onclick:()=>{calSel=calSel===k?null:k;openSheet("month")}},h("span",{},dd),sc>=1?h("b",{},"✓"):null))}
-  let det=null;if(calSel){const d=days[calSel]||{done:{}},ms=blocks(calSel).filter(b=>b.must);
-    det=h("div",{class:"cal-det"},h("b",{},(+calSel.slice(5,7))+"/"+(+calSel.slice(8))+" · "+Math.round(dayScore(calSel)*100)+"%"),
-      h("div",{class:"cal-tasks"},ms.map(b=>h("span",{class:(d.done||{})[b.id]?"y":""},((d.done||{})[b.id]?"✓ ":"· ")+b.name))))}
-  const art=h("div",{class:"jar-art big"});art.innerHTML=jarSVG(m.f,true);
-  return[h("div",{class:"cal-top"},art,h("div",{},h("div",{class:"sh-big"},h("b",{},Math.round(m.f*100)+"%")),
-      h("div",{class:"cal-st"},h("span",{},h("i",{class:"lg full"}),m.full+" бүрэн"),h("span",{},h("i",{class:"lg part"}),m.part+" дутуу"),h("span",{},h("i",{class:"lg miss"}),m.miss+" алгассан")))),
+  for(let dd=1;dd<=last;dd++){const k=m.ms.slice(0,8)+pad(dd),ok=isDone(k,id),pre=k<m.st,fut=k>tk;
+    cells.push(h("div",{class:"cd"+(pre?" pre":ok?" full":fut?" fut":k<tk?" miss":"")+(k===tk?" now":"")},ok?h("b",{},"✓"):h("span",{},dd)))}
+  const art=h("span",{class:"orb-a big"});art.innerHTML=orbSVG(m.f);
+  return[h("div",{class:"cal-top"},art,h("div",{},h("div",{class:"cal-nm"},OLAB[id]||id),h("div",{class:"sh-big"},h("b",{},Math.round(m.f*100)+"%")),
+      h("div",{class:"cal-st"},h("span",{},h("i",{class:"lg full"}),m.dn+" өдөр хийсэн"),h("span",{},h("i",{class:"lg miss"}),m.miss+" өдөр алгассан"),h("span",{},m.n+" өдрөөс")))),
     h("div",{class:"cal-nav"},h("button",{id:"calp",onclick:nav(-1)},"‹"),h("b",{},f.getFullYear()+" · "+MN(m.ms)),h("button",{id:"caln",onclick:nav(1),disabled:calOff>=0?"":null},"›")),
     h("div",{class:"cal-wd"},["Да","Мя","Лх","Пү","Ба","Бя","Ня"].map(x=>h("i",{},x))),
-    h("div",{class:"cal"},cells),det,
-    h("div",{class:"sh-note"},"Өдөр бүр ",h("b",{},"заавал хийх")," зүйлсээ бүгдийг хийвэл тэр өдөр бүрэн тооцогдоно. Сар дуустал бүх өдөр бүрэн бол сав ",h("b",{},"100% дүүрнэ"),".")]}
+    h("div",{class:"cal"},cells)]}
 /* celebration */
 function confetti(x,y,big){const host=document.body,cols=["#7B61FF","#A08CFF","#C9BEFF","#5A3FE0","#E6E0FF","#ffffff"];const N=big?90:18;
   for(let i=0;i<N;i++){const p=document.createElement("i");p.className="cf";const a=big?Math.random()*Math.PI*2:(-Math.PI/2+(Math.random()-.5)*2.2),v=big?140+Math.random()*260:50+Math.random()*90;
@@ -1235,7 +1228,7 @@ function viewToday(){const k=todayKey(),d=getDay(k),bs=blocks(k),n=heroPick(bs,d
     out.push(h("div",{class:"tiles"},
       h("div",{class:"tile t1"},h("span",{class:"tl-l"},"LOCK IN"),h("div",{class:"tl-v"},ld,h("small",{},"/"+locks.length)),h("div",{class:"tl-dots"},locks.map(x=>h("i",{class:d.done[x.id]?"on":""})))),
       h("div",{class:"tile t2"},h("span",{class:"tl-l"},"Заавал"),h("div",{class:"tl-v"},md,h("small",{},"/"+must.length)),h("div",{class:"tl-dots"},must.map(x=>h("i",{class:d.done[x.id]?"on":""}))))))}
-  out.push(jarCard());
+  out.push(orbsCard());
   /* late → replan */
   const late=bs.filter(b=>isLate(b,d)).length;
   if(late>=2)out.push(h("button",{class:"rp-pill",id:"rpgo",onclick:()=>replan(k,Math.ceil((now+5)/5)*5)},h("b",{},late+" хоцорсон"),h("span",{},"Одооноос дахин төлөвлөх →")));
