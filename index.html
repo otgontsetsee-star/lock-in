@@ -1117,10 +1117,13 @@ function streak(){let k=todayKey(),n=0;if(!lockDay(k))k=addDays(k,-1);while(lock
 const MN=k=>(+k.slice(5,7))+"-р сар";
 const OLAB={wake:"Босох",med1:"Бясалгал 1",move:"Дасгал",study:"Хичээл",food:"Хоол",med2:"Бясалгал 2",market:"Зах зээл",clean:"Цэвэрлэх",read:"Ном",med3:"Бясалгал 3",sleep:"Унтах"};
 const isDone=(k,id)=>{const d=days[k];return!!(d&&d.done&&d.done[id])};
+const OGRP={sleep:["wake","sleep"],med:["med1","med2","med3"]};OLAB.sleep="Нойр";OLAB.med="Бясалгал";
+const orbIds=id=>OGRP[id]||[id];
+const orbScore=(k,id)=>{const ids=orbIds(id);return ids.filter(x=>isDone(k,x)).length/ids.length};
 function taskMonth(id,off){const t=new Date(),f=new Date(t.getFullYear(),t.getMonth()+off,1),ms=keyOf(f),me=keyOf(new Date(f.getFullYear(),f.getMonth()+1,0)),tk=todayKey();
   const st=state.start>ms?state.start:ms;let n=0,dn=0,miss=0;
-  for(let k=st;k<=me;k=addDays(k,1)){n++;if(isDone(k,id))dn++;else if(k<tk)miss++}
-  return{ms,me,st,n,dn,miss,f:n?dn/n:0}}
+  let sum=0,part=0;for(let k=st;k<=me;k=addDays(k,1)){n++;const sc=orbScore(k,id);sum+=sc;if(sc>=1)dn++;else if(sc>0){if(k<=tk)part++}else if(k<tk)miss++}
+  return{ms,me,st,n,dn,part,miss,f:n?sum/n:0}}
 let orbAnim=true;
 function orbSVG(f){const id="ob"+Math.random().toString(36).slice(2,7),y=92-Math.max(0,Math.min(1,f))*84;
   const wave=a=>{let d=`M-10,${a}`;for(let x=-10;x<200;x+=25)d+=` q12.5,${-a*1.5} 25,0`;return d+` V140 H-10Z`};
@@ -1131,7 +1134,7 @@ function orbSVG(f){const id="ob"+Math.random().toString(36).slice(2,7),y=92-Math
    <g clip-path="url(#${id})"><g class="lq${orbAnim?" rise":""}" style="--ly:${y.toFixed(1)}px"><g class="wv w2"><path d="${wave(3)}" fill="#C9BEFF" opacity=".75"/></g><g class="wv"><path d="${wave(4)}" transform="translate(0,2)" fill="url(#${id}g)"/></g></g></g>
    <circle cx="50" cy="50" r="44" fill="none" stroke="var(--sig)" stroke-opacity=".35" stroke-width="1.6"/>
    <ellipse cx="34" cy="26" rx="12" ry="7" fill="#fff" opacity=".7" transform="rotate(-30 34 26)"/></svg>`}
-function orbsCard(){const ids=baseBlocks(todayKey()).filter(b=>!b.reward).map(b=>b.id);
+function orbsCard(){const ids=[];for(const b of baseBlocks(todayKey())){if(b.reward)continue;const g=b.id==="wake"||b.id==="sleep"?"sleep":/^med\d$/.test(b.id)?"med":b.id;if(!ids.includes(g))ids.push(g)}
   const grid=h("div",{class:"orbs"},ids.map(id=>{const m=taskMonth(id,0),a=h("span",{class:"orb-a"});a.innerHTML=orbSVG(m.f);
     return h("button",{class:"orb-b",id:"orb-"+id,onclick:()=>{calOff=0;calTask=id;openSheet("month")}},a,h("b",{},Math.round(m.f*100)+"%"),h("small",{},OLAB[id]||id))}));
   orbAnim=false;
@@ -1140,11 +1143,11 @@ let calOff=0,calTask="study";
 function sheetMonth(){const id=calTask,m=taskMonth(id,calOff),tk=todayKey(),f=new Date(m.ms+"T12:00"),lead=(f.getDay()+6)%7,last=+m.me.slice(8);
   const nav=d=>()=>{calOff+=d;openSheet("month")};
   const cells=[];for(let i=0;i<lead;i++)cells.push(h("i",{class:"cd e"}));
-  for(let dd=1;dd<=last;dd++){const k=m.ms.slice(0,8)+pad(dd),ok=isDone(k,id),pre=k<m.st,fut=k>tk;
-    cells.push(h("div",{class:"cd"+(pre?" pre":ok?" full":fut?" fut":k<tk?" miss":"")+(k===tk?" now":"")},ok?h("b",{},"✓"):h("span",{},dd)))}
+  for(let dd=1;dd<=last;dd++){const k=m.ms.slice(0,8)+pad(dd),sc=orbScore(k,id),ok=sc>=1,pre=k<m.st,fut=k>tk;
+    cells.push(h("div",{class:"cd"+(pre?" pre":ok?" full":sc>0?" part":fut?" fut":k<tk?" miss":"")+(k===tk?" now":""),style:`--p:${Math.round(sc*100)}%`},ok?h("b",{},"✓"):h("span",{},dd)))}
   const art=h("span",{class:"orb-a big"});art.innerHTML=orbSVG(m.f);
   return[h("div",{class:"cal-top"},art,h("div",{},h("div",{class:"cal-nm"},OLAB[id]||id),h("div",{class:"sh-big"},h("b",{},Math.round(m.f*100)+"%")),
-      h("div",{class:"cal-st"},h("span",{},h("i",{class:"lg full"}),m.dn+" өдөр хийсэн"),h("span",{},h("i",{class:"lg miss"}),m.miss+" өдөр алгассан"),h("span",{},m.n+" өдрөөс")))),
+      h("div",{class:"cal-st"},h("span",{},h("i",{class:"lg full"}),m.dn+" өдөр бүрэн"),orbIds(id).length>1?h("span",{},h("i",{class:"lg part"}),m.part+" өдөр дутуу"):null,h("span",{},h("i",{class:"lg miss"}),m.miss+" өдөр алгассан"),h("span",{},m.n+" өдрөөс")))),
     h("div",{class:"cal-nav"},h("button",{id:"calp",onclick:nav(-1)},"‹"),h("b",{},f.getFullYear()+" · "+MN(m.ms)),h("button",{id:"caln",onclick:nav(1),disabled:calOff>=0?"":null},"›")),
     h("div",{class:"cal-wd"},["Да","Мя","Лх","Пү","Ба","Бя","Ня"].map(x=>h("i",{},x))),
     h("div",{class:"cal"},cells)]}
