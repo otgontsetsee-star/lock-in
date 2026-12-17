@@ -105,8 +105,9 @@
 .orb-a{width:52px;height:52px;display:block}.orb-a.big{width:96px;height:96px;flex:none}.orb{width:100%;height:100%;display:block}
 .orb .lq{transform:translateY(var(--ly))}
 @keyframes orise{from{transform:translateY(100px)}to{transform:translateY(var(--ly))}}
-.orb .wv{animation:owv 6s linear infinite}.orb .wv.w2{animation-duration:9s;animation-direction:reverse}
-@keyframes owv{from{transform:translateX(0)}to{transform:translateX(-46px)}}
+.orb .slosh{transform-box:view-box;animation:oslosh 4.2s ease-in-out infinite alternate}
+@keyframes oslosh{0%{transform:rotate(-5deg) translateY(.6px)}50%{transform:rotate(1deg) translateY(-.4px)}100%{transform:rotate(4deg) translateY(.3px)}}
+@media (prefers-reduced-motion:reduce){.orb .slosh{animation:none}}
 .cal-nm{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .cal-top{display:flex;align-items:center;gap:16px}.cal-st span{display:flex;align-items:center;white-space:nowrap}.cal-st{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft);margin-top:6px}
 .lg{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.lg.full{background:var(--sig)}.lg.part{background:conic-gradient(var(--sig) 50%,var(--tint) 0)}.lg.miss{background:var(--rule)}
@@ -1126,23 +1127,25 @@ function taskMonth(id,off){const t=new Date(),f=new Date(t.getFullYear(),t.getMo
   let sum=0,part=0;for(let k=st;k<=me;k=addDays(k,1)){n++;const sc=orbScore(k,id);sum+=sc;if(sc>=1)dn++;else if(sc>0){if(k<=tk)part++}else if(k<tk)miss++}
   return{ms,me,st,n,dn,part,miss,f:n?sum/n:0}}
 let orbAnim=true;
-function orbSVG(f){const id="ob"+Math.random().toString(36).slice(2,7),ff=Math.max(0,Math.min(1,f)),y=94-ff*88;
-  const wave=(a,l)=>{let d=`M-20,0`;for(let x=-20;x<220;x+=l)d+=` q${l/2},${-a} ${l},0`;return d+` V120 H-20Z`};
-  const crest=(a,l)=>{let d=`M-20,0`;for(let x=-20;x<220;x+=l)d+=` q${l/2},${-a} ${l},0`;return d};
+function orbSVG(f){const id="ob"+Math.random().toString(36).slice(2,7),ff=Math.max(0,Math.min(1,f)),y=95-ff*90,dy=Math.abs(y-50),rx=Math.sqrt(Math.max(0,45*45-dy*dy)),ry=Math.max(1.2,rx*.16);
+  const dl=(Math.random()*-4).toFixed(2);
   return `<svg viewBox="0 0 100 100" class="orb" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="45"/></clipPath>
-   <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C86FF" stop-opacity=".78"/><stop offset=".55" stop-color="#7457F2" stop-opacity=".9"/><stop offset="1" stop-color="#4A2FC8"/></linearGradient>
-   <radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".94" stop-color="#C9BEFF" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></radialGradient>
-   <radialGradient id="${id}d" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-   <circle cx="50" cy="50" r="45" fill="rgba(150,130,255,.07)"/>
-   <g clip-path="url(#${id})">${ff>0?`<g class="lq" style="--ly:${y.toFixed(1)}px">
-     <g class="wv w2"><path d="${wave(2.2,46)}" transform="translate(-23,-.5)" fill="#B3A2FF" opacity=".35"/></g>
-     <g class="wv"><path d="${wave(1.6,46)}" transform="translate(0,1.5)" fill="url(#${id}g)"/><path d="${crest(1.6,46)}" transform="translate(0,1.5)" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".9"/></g>
-     <ellipse cx="50" cy="${(100-y+2).toFixed(1)}" rx="30" ry="6" fill="url(#${id}d)"/></g>`:""}</g>
+   <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8F76FF" stop-opacity=".82"/><stop offset="1" stop-color="#4326C4" stop-opacity=".97"/></linearGradient>
+   <radialGradient id="${id}e" cx=".5" cy=".45" r=".55"><stop offset=".55" stop-color="#1A0A55" stop-opacity="0"/><stop offset="1" stop-color="#1A0A55" stop-opacity=".45"/></radialGradient>
+   <radialGradient id="${id}s" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#E4DCFF"/><stop offset="1" stop-color="#A792FF"/></radialGradient>
+   <radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset=".95" stop-color="#D6CCFF" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></radialGradient></defs>
+   <circle cx="50" cy="50" r="45" fill="rgba(150,130,255,.06)"/>
+   <g clip-path="url(#${id})">${ff>0?`<g class="slosh" style="transform-origin:50px ${y.toFixed(1)}px;animation-delay:${dl}s">
+     <rect x="-20" y="${y.toFixed(1)}" width="140" height="${(130-y).toFixed(1)}" fill="url(#${id}g)"/>
+     <ellipse cx="50" cy="${y.toFixed(1)}" rx="${(rx+6).toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#${id}s)" opacity=".9"/>
+     <ellipse cx="50" cy="${y.toFixed(1)}" rx="${(rx+6).toFixed(1)}" ry="${ry.toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/>
+     <ellipse cx="${(50-rx*.35).toFixed(1)}" cy="${(y-ry*.2).toFixed(1)}" rx="${(rx*.28).toFixed(1)}" ry="${(ry*.35).toFixed(1)}" fill="#fff" opacity=".45"/></g>
+     <circle cx="50" cy="50" r="45" fill="url(#${id}e)"/>`:""}</g>
    <circle cx="50" cy="50" r="45" fill="url(#${id}r)"/>
-   <circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".8"/>
-   <path d="M24,34 A30,30 0 0 1 44,16" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.2" stroke-linecap="round"/>
-   <circle cx="22" cy="44" r="1.6" fill="#fff" opacity=".6"/>
-   <path d="M62,86 A36,36 0 0 0 80,72" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/></svg>`}
+   <circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>
+   <path d="M23,36 A30,30 0 0 1 42,16" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3.4" stroke-linecap="round"/>
+   <circle cx="21" cy="46" r="1.6" fill="#fff" opacity=".65"/>
+   <path d="M60,88 A37,37 0 0 0 81,73" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/></svg>`}
 function orbsCard(){const ids=[];for(const b of baseBlocks(todayKey())){if(b.reward)continue;const g=b.id==="wake"||b.id==="sleep"?"sleep":/^med\d$/.test(b.id)?"med":b.id;if(!ids.includes(g)&&ORB_KEEP.includes(g))ids.push(g)}
   const grid=h("div",{class:"orbs"},ids.map(id=>{const m=taskMonth(id,0),a=h("span",{class:"orb-a"});a.innerHTML=orbSVG(m.f);
     return h("button",{class:"orb-b",id:"orb-"+id,onclick:()=>{calOff=0;calTask=id;openSheet("month")}},a,h("b",{},Math.round(m.f*100)+"%"),h("small",{},OLAB[id]||id))}));
