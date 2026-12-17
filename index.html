@@ -1168,9 +1168,12 @@ function viewToday(){const k=todayKey(),d=getDay(k),bs=blocks(k),n=heroPick(bs,d
   const tl=h("section",{class:"tl"});
   bs.forEach((b,i)=>{const done=!!d.done[b.id],[bg,fg]=gc(b),isCur=n&&n.b===b,lt=isLate(b,d),capH=Math.round(Math.min(116,Math.max(46,(b.dur||0)*.62)));
     const ti=h("input",{type:"time",class:"tmi",id:"tm-"+b.id,value:fromMin(b.t),"aria-label":"Цаг өөрчлөх: "+b.name});
-    ti.addEventListener("change",()=>{if(!ti.value)return;let m=toMin(ti.value);if(b.id!=="wake"&&m<wakeMin(k)-60)m+=1440;ti.blur();setTime(k,b,m);if(!b.lock)toast(b.name+" → "+fromMin(m));render()});
+    const tmb=h("label",{class:"tmb"},fromMin(b.t),ti),orig=fromMin(b.t);
+    ti.addEventListener("change",()=>{if(ti.value)tmb.firstChild.textContent=ti.value});
+    ti.addEventListener("keydown",e=>{if(e.key==="Enter")ti.blur()});
+    ti.addEventListener("blur",()=>{if(!ti.value||ti.value===orig){tmb.firstChild.textContent=orig;return}let m=toMin(ti.value);if(b.id!=="wake"&&m<wakeMin(k)-60)m+=1440;setTime(k,b,m);if(!b.lock)toast(b.name+" → "+fromMin(m));render()});
     const r=h("div",{class:"row"+(done?" done":"")+(isCur?" cur":"")+(lt?" lt":""),"data-id":b.id},
-      h("label",{class:"tmb"},fromMin(b.t),ti),
+      tmb,
       h("button",{class:"cap",id:"ic-"+b.id,"aria-label":b.name,style:`height:${capH}px;--cbg:${bg};--cfg:${fg}`,onclick:()=>{if(dragJust)return;if((b.lock||b.med)&&!done)openLock(b)}},h("span",{},b.ic||"•")),
       h("div",{class:"body"},h("b",{},b.name),h("small",{},[b.dur?durTxt(b.dur):null,b.lock?"LOCK IN":null,b.reward?(lk?"🔒 2 LOCK IN-ий дараа":"нээгдсэн"):null].filter(Boolean).join(" · "))),
       b.reward?h("span",{class:"ck off"}):h("button",{class:"ck",id:"ck-"+b.id,style:`--cfg:${fg};--cbg:${bg}`,"aria-label":(done?"Болиулах: ":"Хийсэн: ")+b.name,onclick:e=>tapDone(b,e)},done?"✓":""),
