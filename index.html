@@ -771,7 +771,8 @@ function baseBlocks(k){const p=curPhase(),w=wakeMin(k),bed=w+17*60,ex=(w+80<=toM
     {id:"sleep",ic:"🌙",g:"Бие",t:bed,name:"Унтах",why:"7 цаг нойр",must:true}
   ]}
 function blocks(k){const d=days[k]||{},tm=d.tm||{};
-  const bs=baseBlocks(k).map(b=>tm[b.id]!=null?{...b,t:tm[b.id],moved:true}:b);
+  const base=baseBlocks(k),bw=base.find(b=>b.id==="wake"),only=tm.wake!=null&&Object.keys(tm).length===1&&bw,dw=only?tm.wake-bw.t:0;
+  const bs=base.map(b=>tm[b.id]!=null?{...b,t:tm[b.id],moved:true}:dw?{...b,t:b.t+dw}:b);
   for(const x of d.extras||[])bs.push({id:"x:"+x.id,ic:x.ic||"✦",g:"Жижиг ажил",t:x.t!=null?x.t:toMin("14:00"),dur:x.dur||0,name:x.title,extra:true,xid:x.id});
   return bs.sort((a,b)=>a.t-b.t)}
 const locksLeft=(bs,d)=>bs.filter(b=>b.lock).some(b=>!d.done[b.id]);
