@@ -1053,7 +1053,9 @@ const GC={"LOCK IN":["#8D76FF","#4B33B5"],"Бясалгал":["#C9BEFF","#5A3FE0
 const gc=b=>(GC[b.g]||GC["Жижиг ажил"]);
 let drag=null,dragJust=false;
 document.addEventListener("touchmove",e=>{if(drag&&drag.on)e.preventDefault()},{passive:false});
-function setTime(k,b,m){if(b.lock){const sl=blocks(k).find(x=>x.id==="sleep");if(sl&&m+(b.dur||0)>sl.t){m=Math.max(0,sl.t-(b.dur||0));toast("Trade-ийг маргааш руу хойшлуулахгүй · "+fromMin(m))}}const dd=getDay(k);if(b.extra){const x=(dd.extras||[]).find(y=>y.id===b.xid);if(x)x.t=m}else(dd.tm||={})[b.id]=m;saveDay(dd);rung.delete(k+b.id)}
+function shiftDay(k,delta){if(!delta)return;const dd=getDay(k);dd.tm||={};
+  for(const x of blocks(k)){if(x.id==="wake"||dd.done[x.id])continue;if(x.extra){const e=(dd.extras||[]).find(y=>y.id===x.xid);if(e)e.t=x.t+delta}else dd.tm[x.id]=x.t+delta;rung.delete(k+x.id)}saveDay(dd)}
+function setTime(k,b,m){if(b.id==="wake"){const old=b.t;shiftDay(k,m-old)}if(b.lock){const sl=blocks(k).find(x=>x.id==="sleep");if(sl&&m+(b.dur||0)>sl.t){m=Math.max(0,sl.t-(b.dur||0));toast("Trade-ийг маргааш руу хойшлуулахгүй · "+fromMin(m))}}const dd=getDay(k);if(b.extra){const x=(dd.extras||[]).find(y=>y.id===b.xid);if(x)x.t=m}else(dd.tm||={})[b.id]=m;saveDay(dd);rung.delete(k+b.id)}
 function dragInit(r,b,k){r.addEventListener("pointerdown",e=>{if(e.button>0||e.target.closest(".tmb,.ck,.cap"))return;
   const tmr=setTimeout(()=>{if(!drag)return;drag.on=true;r.classList.add("drag");r.parentNode.classList.add("dragging");try{navigator.vibrate?.(15)}catch(x){}
     const rows=[...r.parentNode.querySelectorAll(".row")];drag.rows=rows;drag.i0=rows.indexOf(r);drag.hgt=r.getBoundingClientRect().height;drag.mids=rows.map(x=>{const q=x.getBoundingClientRect();return q.top+q.height/2});drag.idx=drag.i0},320);
@@ -1069,6 +1071,13 @@ function dragEnd(){if(!drag)return;clearTimeout(drag.tmr);const g=drag;drag=null
   let t=!prev?next.t-len(g.b):!next?prev.t+len(prev):(prev.t+len(prev)<=next.t-5?prev.t+len(prev):r5((prev.t+next.t)/2));
   t=r5(Math.max(0,t));setTime(g.k,g.b,t);if(!g.b.lock)toast(g.b.name+" → "+fromMin(t));render()}
 document.addEventListener("pointermove",dragMove,{passive:false});document.addEventListener("pointerup",dragEnd);document.addEventListener("pointercancel",()=>{if(drag&&!drag.on){clearTimeout(drag.tmr);drag=null}});
+function cascade(k,start){const bs=blocks(k).slice().sort((x,y)=>x.t-y.t),d=getDay(k);let cur=start,n=0;
+  const tm={...(d.tm||{})},ex=(d.extras||[]).map(x=>({...x}));
+  for(const b of bs){if(b.id==="wake"||d.done[b.id]||b.reward)continue;
+    if(b.id==="sleep"){if(b.t<cur){tm.sleep=cur;n++}break}
+    let t=b.t;if(t<cur){t=cur;n++;if(b.extra){const x=ex.find(y=>y.id===b.xid);if(x)x.t=t}else tm[b.id]=t}
+    cur=Math.ceil((Math.max(cur,t)+Math.max(15,b.dur||20)+5)/5)*5}
+  const dd=getDay(k);dd.tm=tm;dd.extras=ex;saveDay(dd);rung.clear();return n}
 function replan(k,start){const bs=blocks(k),d=getDay(k);let cur=start;const sl=bs.find(x=>x.id==="sleep"),rw=bs.find(x=>x.reward);
   const todo=bs.filter(b=>!d.done[b.id]&&!b.reward&&b.id!=="sleep"&&b.id!=="wake");
   const tm={...(d.tm||{})},ex=(d.extras||[]).map(x=>({...x}));
@@ -1171,7 +1180,7 @@ function viewToday(){const k=todayKey(),d=getDay(k),bs=blocks(k),n=heroPick(bs,d
     const tmb=h("label",{class:"tmb"},fromMin(b.t),ti),orig=fromMin(b.t);
     ti.addEventListener("change",()=>{if(ti.value)tmb.firstChild.textContent=ti.value});
     ti.addEventListener("keydown",e=>{if(e.key==="Enter")ti.blur()});
-    ti.addEventListener("blur",()=>{if(!ti.value||ti.value===orig){tmb.firstChild.textContent=orig;return}let m=toMin(ti.value);if(b.id!=="wake"&&m<wakeMin(k)-60)m+=1440;setTime(k,b,m);if(!b.lock)toast(b.name+" → "+fromMin(m));render()});
+    ti.addEventListener("blur",()=>{if(!ti.value||ti.value===orig){tmb.firstChild.textContent=orig;return}let m=toMin(ti.value);if(b.id!=="wake"&&m<wakeMin(k)-60)m+=1440;setTime(k,b,m);if(b.id==="wake"){const n=cascade(k,m+Math.max(10,b.dur||10));toast("Босох → "+fromMin(m)+(n?" · "+n+" ажил араас нь орлоо":""))}else if(b.id==="wake"){const dm=m-toMin(orig);toast("Бүх хуваарь "+(dm>0?"хойш ":"урагш ")+durTxt(Math.abs(dm))+" шилжлээ")}else if(!b.lock)toast(b.name+" → "+fromMin(m));render()});
     const r=h("div",{class:"row"+(done?" done":"")+(isCur?" cur":"")+(lt?" lt":""),"data-id":b.id},
       tmb,
       h("button",{class:"cap",id:"ic-"+b.id,"aria-label":b.name,style:`height:${capH}px;--cbg:${bg};--cfg:${fg}`,onclick:()=>{if(dragJust)return;if((b.lock||b.med)&&!done)openLock(b)}},h("span",{},b.ic||"•")),
